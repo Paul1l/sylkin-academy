@@ -1,0 +1,970 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#102e32">
+<title>Мастер бескаркасных стелек 3.0 | Виктор Сылкин</title>
+<style>@font-face{font-family:Manrope;src:url('assets/manrope.woff') format('woff');font-weight:400 600;font-display:swap}
+@font-face{font-family:Manrope;src:url('assets/manrope-bold.woff') format('woff');font-weight:650 900;font-display:swap}
+:root{--ink:#123638;--dark:#102d30;--deep:#0b2528;--green:#d5ec9a;--leaf:#bfd982;--orange:#f7b76c;--paper:#f0f3eb;--white:#fbfcf8;--line:#d8e0d6;--muted:#54706d;--radius:24px;--nav:76px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav) + 22px)}
+body{margin:0;font:500 16px/1.65 Manrope,Arial,sans-serif;color:var(--ink);background:var(--white);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit}
+button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
+button{color:inherit;cursor:pointer}
+a{color:inherit;text-decoration:none}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #eea34d;outline-offset:4px}
+button:disabled{opacity:.42;cursor:default}
+img{display:block;width:100%;height:auto;object-fit:cover}
+img:not([src]){visibility:hidden}
+figure{margin:0}
+[hidden]{display:none!important}
+h1,h2,h3,h4,p{margin:0}
+h1,h2,h3,h4{font-weight:800;letter-spacing:-.043em;line-height:1.13}
+h1{font-size:clamp(35px,4.05vw,61px)}
+h2{font-size:clamp(34px,4.1vw,58px)}
+h3{font-size:clamp(22px,2.25vw,30px)}
+h4{font-size:18px}
+em{font-style:normal;color:#4f7950}
+.dark em,.bonus-hero em{color:var(--green)}
+p{line-height:1.66}
+.wrap{width:min(100% - 88px,1280px);margin-inline:auto}
+.section{padding:105px 0}
+.dark{color:#f5f7ef;background:var(--dark)}
+.paper{background:var(--paper)}
+.white{background:var(--white)}
+.dark .section-head>p,.muted-light{color:#bdceca}
+.eyebrow{font-size:11px;font-weight:800;letter-spacing:.145em;line-height:1.5;text-transform:uppercase;color:#5a795d;display:flex;align-items:center;gap:8px;margin-bottom:19px}
+.eyebrow.bright,.hero .eyebrow{color:var(--green)}
+.kicker{font-size:12px;font-weight:800;color:#648071;letter-spacing:.015em}
+.lead{font-size:20px;line-height:1.65}
+.small-note{font-size:12px;color:#667d76;line-height:1.5;margin-top:12px}
+.btn{display:inline-flex;align-items:center;justify-content:space-between;gap:20px;padding:17px 23px;border:1px solid transparent;border-radius:12px;background:var(--green);color:#163736;font-weight:800;line-height:1.3;min-height:56px;text-align:left;transition:background .25s,transform .25s,box-shadow .25s;box-shadow:0 6px 16px #0e29251a}
+.btn span{font-size:20px;flex-shrink:0;line-height:1}
+.btn:hover{background:#e5f4b9;transform:translateY(-2px);box-shadow:0 9px 22px #102f3224}
+.btn.small{font-size:13px;padding:11px 15px;min-height:42px}
+.btn.outline{color:var(--ink);background:transparent;border-color:#a9bcb0;box-shadow:none}
+.btn.outline:hover{border-color:var(--ink);background:#e1ebdf}
+.btn.dark-btn{background:var(--dark);color:white}
+.btn.dark-btn:hover{background:#24494b}
+.btn.orange-btn{background:linear-gradient(100deg,#ffce8b,#f4a658);color:#2c231e}
+.btn.orange-btn:hover{background:#ffd99f}
+.text-btn{display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:800;background:none;padding:6px 0;border:0;border-bottom:1px solid currentColor;color:#fff;line-height:1.45}
+.text-btn:hover{opacity:.72}
+.dark-text{color:var(--ink)}
+.skip{position:fixed;top:-60px;left:8px;z-index:100;background:white;color:#123;padding:10px}
+.skip:focus{top:8px}
+.header{position:sticky;top:0;z-index:20;background:#f8faf5f2;backdrop-filter:blur(16px);color:var(--ink);border-bottom:1px solid #dae1d9}
+.nav{height:var(--nav);display:flex;gap:25px;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:11px;font-size:11px;line-height:1.45;flex-shrink:0}
+.brand b{font-weight:800}
+.brand img{width:44px;height:44px;border-radius:50%;object-fit:cover}
+.nav nav{display:flex;align-items:center;gap:23px}
+.nav nav a{white-space:nowrap;font-size:13px;font-weight:750;color:#365b59}
+.nav nav a:hover,.nav nav a.active{color:#142e2d;text-decoration:underline;text-underline-offset:6px}
+.nav-toggle{display:none}
+.reading-progress{position:absolute;height:2px;bottom:0;background:#7a9c56;left:0;width:0;pointer-events:none}
+.hero{padding:56px 0 30px;background:radial-gradient(ellipse at 75% 4%,#355854 0%,transparent 55%),linear-gradient(130deg,#0b282b,#143639 75%);overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.18fr .82fr;gap:50px;align-items:stretch}
+.hero-copy{padding:18px 0 18px}
+.live-dot,.tiny-dot{width:8px;height:8px;flex:none;border-radius:50%;background:#c9e78f;box-shadow:0 0 0 4px #d4ef9736}
+.course-title{font-size:clamp(17px,1.7vw,23px);font-weight:750;letter-spacing:-.02em;color:#e3e9e1;margin-bottom:20px}
+.course-title b{display:inline-block;margin-left:4px;padding:0 8px;border:1px solid #8eac8a;color:var(--green);border-radius:7px;line-height:1.5}
+.hero h1{max-width:820px;line-height:1.11;letter-spacing:-.045em}
+.hero h1 em{display:block;margin-top:8px;white-space:normal}
+.hero-lead{font-size:clamp(15px,1.25vw,19px);color:#d9e3de;max-width:660px;margin:26px 0 12px}
+.hero-cont{font-size:14px;color:#bdcdc5;max-width:590px}
+.actions{display:flex;align-items:center;gap:24px;flex-wrap:wrap;margin-top:28px}
+.hero-portrait{position:relative;min-height:520px;isolation:isolate;border-radius:26px;overflow:hidden;background:#5d7773;box-shadow:0 22px 65px #0518173d}
+.hero-portrait>img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;object-position:center 36%}
+.hero-portrait:after{content:"";position:absolute;inset:auto 0 0;height:35%;background:linear-gradient(transparent,#071d1cdd);z-index:0}
+.portrait-top{position:absolute;top:20px;left:20px;display:flex;align-items:center;gap:10px;font-size:11px;font-weight:800;background:#173834dc;color:white;border:1px solid #d5f1963c;border-radius:20px;padding:9px 13px;z-index:1}
+.hero-portrait figcaption{position:absolute;z-index:1;bottom:0;left:0;right:0;display:flex;justify-content:space-between;align-items:end;padding:26px;color:white}
+.hero-portrait figcaption strong{font-size:26px;font-weight:800;line-height:1.3}
+.hero-portrait figcaption span{display:block;font-size:13px;color:#e1e9e5}
+.hero-portrait figcaption img{width:50px;height:50px;border-radius:50%}
+.hero-stats{margin-top:42px;border-top:1px solid #ffffff27;display:grid;grid-template-columns:repeat(3,1fr)}
+.hero-stats>div{padding:20px 24px 8px;border-right:1px solid #ffffff27}
+.hero-stats>div:first-child{padding-left:0}
+.hero-stats>div:last-child{border:0}
+.hero-stats strong{font-size:clamp(39px,4vw,60px);letter-spacing:-.06em;line-height:1;color:#d7eea2}
+.hero-stats strong span{font-size:clamp(18px,2vw,27px);letter-spacing:-.025em;color:#fff}
+.hero-stats p{font-size:13px;color:#b9ccc6;margin-top:6px}
+.section-head{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);align-items:end;gap:55px;margin-bottom:38px}
+.section-head>p{font-size:17px;color:var(--muted);max-width:420px;padding-bottom:4px}
+.feature-case{display:grid;grid-template-columns:minmax(280px,.83fr) minmax(0,1.4fr);gap:0;background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:0 10px 24px #223a2d0b}
+.case-person{position:relative;min-height:520px;background:#c4cfc5;overflow:hidden}
+.case-person img{position:absolute;width:100%;height:100%;object-fit:cover;object-position:center 37%}
+.case-person:after{content:"";position:absolute;inset:auto 0 0;height:38%;background:linear-gradient(transparent,#0b2427ad);pointer-events:none}
+.video-float{position:absolute;z-index:1;left:20px;bottom:20px;display:flex;align-items:center;gap:12px;padding:12px 16px;background:#f8fbf2;color:#123638;border:0;border-radius:14px;text-align:left;font-size:13px;font-weight:800}
+.video-float small,.photo-play small{font-size:11px;color:#58706a}
+.play-icon{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--dark);color:var(--green);font-size:13px;padding-left:2px;flex-shrink:0}
+.feature-copy{padding:clamp(26px,4.3vw,60px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.feature-copy h3{margin:10px 0 15px;font-size:clamp(27px,3vw,42px)}
+.result-number{font-size:clamp(47px,6.1vw,83px);letter-spacing:-.065em;font-weight:800;color:#4e7548;line-height:1.04}
+.result-number span{font-size:.52em;letter-spacing:-.035em}
+.result-caption{font-size:16px;color:#436b52;font-weight:750;margin:4px 0 22px}
+.story-steps{display:grid;gap:14px;margin-bottom:25px}
+.story-steps>div{display:grid;grid-template-columns:115px 1fr;gap:13px;border-top:1px solid #dfe7df;padding-top:12px}
+.story-steps span{font-size:12px;font-weight:800;color:#648075;padding-top:3px}
+.story-steps p{font-size:14px}
+.case-grid,.three-grid,.format-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:22px}
+.case-card{border:1px solid var(--line);background:#fff;border-radius:20px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 7px 22px #233c2c06}
+.case-photo{height:254px;position:relative;display:block;padding:0;border:0;background:#b7c8c0;overflow:hidden;text-align:left}
+.case-photo img{width:100%;height:100%;object-position:center 36%;transition:transform .35s}
+button.case-photo:hover img,.media-button:hover img{transform:scale(1.035)}
+.photo-play{position:absolute;left:13px;bottom:13px;background:#f9fff4ee;border-radius:30px;padding:5px 13px 5px 5px;display:flex;gap:9px;align-items:center;font-size:12px;font-weight:800}
+.case-body{padding:24px;flex:1}
+.case-body h3{font-size:clamp(24px,2.6vw,35px);margin:12px 0 5px;color:#486f48}
+.case-sub{font-size:14px;font-weight:750;margin-bottom:18px}
+.mini-steps{border-top:1px solid var(--line);padding-top:12px;font-size:13px;display:grid;gap:10px;color:#3d5a56}
+.mini-steps b{color:#183d39}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.split-copy>p{font-size:17px;color:var(--muted);margin:24px 0}
+.first-visual{position:relative}
+.first-img{height:490px;border-radius:24px;overflow:hidden;position:relative;background:#e1e9df}
+.first-img img{width:100%;height:100%;object-fit:cover}
+.first-img figcaption{position:absolute;bottom:15px;left:15px;background:#fffef3ee;border-radius:9px;padding:8px 13px;font-size:12px;font-weight:750}
+.week-card{position:absolute;top:18px;right:-20px;display:flex;align-items:center;gap:13px;padding:16px 21px;background:var(--green);color:#1d443a;border-radius:16px;box-shadow:0 9px 30px #25432725}
+.week-card strong{font-size:48px;line-height:.9;letter-spacing:-.05em}
+.week-card span{line-height:1.34;font-size:13px;font-weight:800}
+.process-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.process-strip img{height:100px;border-radius:10px;object-fit:cover}
+.process-labels{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;font-size:11px;color:#668078;margin-top:6px}
+.feedback-grid{gap:54px}
+.big-stat{display:flex;align-items:center;gap:24px;margin:26px 0 20px}
+.big-stat span{font-size:clamp(74px,10vw,128px);color:var(--green);font-weight:800;line-height:.86;letter-spacing:-.075em}
+.big-stat p{font-size:17px;line-height:1.4;color:#dce7dc;max-width:170px;font-weight:750}
+.feedback-points{display:grid;gap:17px;margin-top:25px}
+.feedback-points article{border-top:1px solid #496665;padding-top:16px}
+.feedback-points h3{font-size:20px;color:#e8f0e2;margin-bottom:5px}
+.feedback-points p{font-size:14px;color:#c0d0ca}
+.media-button{position:relative;padding:0;border:0;width:100%;display:block;overflow:hidden;background:#d9e6d9;border-radius:20px;text-align:left;isolation:isolate;min-width:0}
+.media-button img{height:100%;width:100%;transition:transform .35s}
+.mentor-shot{height:414px}
+.mentor-shot img{object-position:center 40%}
+.mentor-shot:after{content:"";position:absolute;inset:auto 0 0;height:45%;background:linear-gradient(transparent,#0b2529d9);z-index:0}
+.center-play{display:grid;place-items:center;width:70px;height:70px;border-radius:50%;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#d9eca7ed;color:#173c37;font-size:25px;padding-left:4px;border:1px solid #fff9;box-shadow:0 8px 30px #1f353459;transition:scale .2s;z-index:1}
+.media-button:hover .center-play{scale:1.08}
+.media-info{position:absolute;bottom:18px;left:20px;right:20px;z-index:1;color:white}
+.media-info b,.media-info small{display:block}
+.media-info small{font-size:13px;color:#cdded9}
+.assurance{display:flex;gap:12px;background:#294b4a;color:#e3eddf;font-size:14px;margin-top:16px;border:1px solid #416261;padding:16px;border-radius:14px;align-items:center}
+.check,.round-icon{width:27px;height:27px;border-radius:50%;display:inline-grid;place-items:center;background:var(--green);color:var(--ink);flex-shrink:0;font-weight:800}
+.practice-card{background:white;border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.practice-image{height:238px;position:relative;background:#dbe5d8}
+.practice-image img{height:100%;width:100%}
+.practice-image span{position:absolute;top:12px;left:12px;background:#173c36e8;color:#e9f4d0;padding:7px 12px;border-radius:30px;font-weight:800;font-size:12px}
+.practice-card>div:last-child{padding:24px}
+.practice-card h3{margin-bottom:10px}
+.practice-card p{color:#58736e;font-size:15px}
+.audience{padding:26px 0 0;margin-top:35px;border-top:1px solid var(--line);display:grid;grid-template-columns:.75fr 1.7fr;align-items:center;gap:25px}
+.audience h3{font-size:24px}
+.audience>div,.more-cases>div{display:flex;gap:8px;flex-wrap:wrap}
+.audience span,.more-cases span{font-size:13px;font-weight:750;background:#e1e8dd;padding:10px 14px;border:1px solid #d7e0d4;border-radius:9px}
+.inline-stat{background:#e9efdf;padding:19px 24px;border-radius:15px;justify-self:end}
+.inline-stat strong{font-size:clamp(21px,2.4vw,31px);letter-spacing:-.04em;color:#426b46;font-weight:800}
+.inline-stat strong span{font-size:.77em}
+.inline-stat p{font-size:12px;color:#5d7c6a}
+.format-grid>article{background:#f1f5ee;border:1px solid #dce5d8;border-radius:20px;overflow:hidden}
+.format-media{height:210px;border-radius:0;background:#dfeadf}
+.format-media .center-play{width:55px;height:55px;font-size:20px}
+.still-image{display:none}
+.format-copy{padding:22px}
+.format-copy>span{display:inline-block;font-size:12px;font-weight:750;color:#688c61;margin-bottom:8px}
+.format-copy h3{font-size:23px;margin-bottom:10px}
+.format-copy p{color:#52716a;font-size:14px}
+.question-visual{display:grid;place-items:center;position:relative;padding:15px;background:linear-gradient(140deg,#dce8df,#a6c2b9)}
+.chat-windows{width:100%;max-width:270px;padding:12px;border-radius:13px;background:#f7fcf8;box-shadow:0 10px 22px #244c4227}
+.chat-title{display:flex;align-items:center;gap:8px;line-height:1.15;padding-bottom:9px;border-bottom:1px solid #e6ece4}
+.chat-logo{background:#41685b;display:grid;place-items:center;color:white;border-radius:50%;width:28px;height:28px}
+.chat-title b,.chat-title small{display:block;font-size:10px}
+.chat-title small{font-size:9px;color:#7a9389;margin-top:3px}
+.chat-msg{font-size:9px;display:flex;gap:6px;background:#e9eee6;padding:6px 9px;border-radius:8px;margin-top:7px;max-width:85%}
+.chat-msg.right{margin-left:auto;background:#d7e8ba}
+.chat-compose{font-size:9px;margin-top:9px;color:#789287;display:flex;justify-content:space-between;border-top:1px solid #dce6d7;padding-top:6px}
+.sample-label{position:absolute;bottom:5px;right:10px;font-size:9px;color:#315b50}
+.record-bar{display:flex;gap:17px;align-items:center;background:#e4eedf;border-radius:17px;padding:24px 30px;margin-top:22px}
+.record-bar .round-icon{height:44px;width:44px;background:#517851;color:white;font-size:16px}
+.record-bar h3{font-size:21px;margin-bottom:5px}
+.record-bar p{color:#4b6a61;font-size:14px}
+.program-actions{display:flex;justify-content:flex-end;margin-bottom:8px}
+.program-list{border-top:1px solid #c9d6cb}
+details{border-bottom:1px solid #c9d6cb}
+summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:20px;padding:23px 4px;line-height:1.4}
+summary::-webkit-details-marker{display:none}
+summary:hover{color:#527951}
+.program-list summary .step-num{font-size:12px;letter-spacing:.06em;font-weight:800;color:#65836b;flex:0 0 66px}
+.program-list summary strong{font-size:clamp(18px,2.1vw,27px);letter-spacing:-.035em;font-weight:800;flex:1}
+.plus{border:1px solid #b5c8b7;border-radius:50%;height:34px;width:34px;display:grid;place-items:center;flex-shrink:0;font-size:21px;font-weight:650;transition:transform .22s}
+details[open] .plus{transform:rotate(45deg);background:#dce8d9}
+.module-content{padding:0 55px 28px 90px}
+.module-meta{font-size:13px;color:#52716a;font-weight:650;margin-bottom:20px}
+.module-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:38px}
+.module-grid h4{font-size:15px;letter-spacing:-.015em;margin-bottom:8px}
+.module-grid ul{padding-left:18px;margin:0;color:#44665e;font-size:14px}
+.module-grid li{padding:3px 0}
+.module-grid p{font-size:14px;color:#44665e;margin-bottom:14px}
+.module-result{border-top:1px solid var(--line);padding-top:12px}
+.program-bottom{display:flex;gap:20px;align-items:center;justify-content:space-between;background:#dfe9d9;padding:24px;border-radius:17px;margin-top:24px}
+.program-bottom b{font-size:17px}
+.program-bottom p{font-size:14px;color:#45655f}
+.clinical-shell{display:grid;grid-template-columns:.76fr 1.24fr;background:#f4f8ef;overflow:hidden;border-radius:24px;color:var(--ink)}
+.clinical-copy{padding:30px;display:flex;flex-direction:column}
+.tabs{display:flex;gap:5px;background:#dfe8df;border:1px solid #cddcd0;padding:5px;border-radius:10px;margin-bottom:25px}
+.tabs button{flex:1;border:0;background:none;color:#486b62;font-size:13px;font-weight:800;line-height:1.4;padding:11px 9px;border-radius:7px}
+.tabs button[aria-pressed=true]{background:#153e3c;color:white;box-shadow:0 3px 8px #18352d16}
+.clinical-copy h3{font-size:29px;margin:5px 0 14px}
+.clinical-copy p{font-size:15px;color:#52726b;margin-bottom:10px}
+.clinical-legend{display:grid;gap:8px;margin-top:22px;font-size:12px;font-weight:750}
+.clinical-legend>span{display:flex;align-items:center;gap:8px}
+.legend-dot{display:inline-block;width:11px;height:11px;border-radius:50%;flex:none}
+.legend-dot.orange{background:#e77b51}.legend-dot.green{background:#77a54a}.legend-dot.blue{background:#265e70}
+.case-art{background:#dceae0;border-left:1px solid #c9dbcd;padding:20px;position:relative;isolation:isolate}
+.board-head{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;font-weight:750;color:#52766b}
+.replay{border:1px solid #b5cbbb;border-radius:30px;background:#f8fbf5;padding:6px 11px;font-size:11px;font-weight:800}
+.case-map{display:block;width:100%;height:auto;min-height:270px;overflow:visible}
+.board-foot{font-size:11px;color:#668078;text-align:center;padding:0 2px}
+.case-art[data-active=a] .for-b,.case-art[data-active=b] .for-a{display:none}
+.case-art.demonstrate .piece{animation:land 1.2s cubic-bezier(.17,.8,.25,1) both;transform-box:fill-box;transform-origin:center}
+.case-art.demonstrate .fly-heel{animation-delay:.22s}
+.case-art.demonstrate .fly-left,.case-art.demonstrate .fly-right{animation-delay:.4s}
+.case-art.demonstrate .spot-signal{animation:pulse 1.1s 2;transform-box:fill-box;transform-origin:center}
+@keyframes land{from{transform:translate(65px,-45px) scale(.5);opacity:0}to{transform:none;opacity:1}}
+@keyframes pulse{0%,100%{opacity:1;scale:1}50%{opacity:.2;scale:1.35}}
+.more-cases{display:grid;grid-template-columns:.65fr 1.6fr;gap:20px;align-items:center;margin-top:27px}
+.more-cases>b{font-size:18px}
+.more-cases span{color:#e0eae0;background:#234748;border-color:#496565}
+.equipment-layout{display:grid;grid-template-columns:1.4fr .86fr;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:#eff4ed}
+.equipment-illustration{padding:22px;background:#e1ebe0}
+.equipment-illustration .tabs{max-width:430px;margin-inline:auto;margin-bottom:8px}
+.studio{display:block;width:100%;height:auto;border-radius:12px}
+.equipment-layout[data-mode=basic] .room-pro:not(.scope){opacity:0;transform:translateY(-12px)}
+.room-pro{transition:opacity .45s,transform .45s}
+.equipment-key{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;font-size:11px;font-weight:750;margin-top:9px}
+.equipment-key i{display:inline-block;width:9px;height:9px;border-radius:50%;background:#406a57;margin-right:4px}
+.equipment-key .pro-key i{background:#cc965b}
+.equipment-layout[data-mode=basic] .pro-key{opacity:.45}
+.equipment-summary{display:flex;flex-direction:column;justify-content:center;gap:18px;padding:32px}
+.equipment-cost{display:block;font-size:clamp(31px,3.8vw,52px);letter-spacing:-.055em;line-height:1.15;color:#426c44;font-weight:800}
+.equipment-summary p{margin:14px 0;font-size:16px}
+.equipment-summary small{display:block;font-size:12px;color:#648078;line-height:1.55}
+.equip-divider{height:1px;background:#c9d9cb}
+.check-line{display:flex;align-items:center;gap:8px;font-size:12px;color:#52756b;font-weight:800}
+.supplier-list{margin-top:30px;border-top:1px solid var(--line)}
+.supplier-list summary{display:grid;grid-template-columns:1.1fr 1fr auto auto;gap:12px;padding:17px 3px}
+.supplier-list summary strong{font-size:18px;font-weight:800;letter-spacing:-.025em}
+.supplier-list summary small{font-size:12px;color:#6b867a}
+.supplier-list summary .equip-price{color:#436f48;font-size:14px;font-weight:800;text-align:right}
+.supplier-content{padding:0 44px 20px 3px}
+.supplier-content p{color:#4c6a64;font-size:14px;margin-bottom:10px}
+.supplier-links{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.supplier-links a{display:flex;flex-direction:column;gap:3px;padding:11px 13px;background:#eaf1e7;border-radius:9px;border:1px solid #dbe6d9;font-weight:750;font-size:13px}
+.supplier-links a:hover{background:#dce9d5;text-decoration:underline}
+.supplier-links a span{font-size:11px;font-weight:500;color:#5e7a70}
+.kit{display:grid;grid-template-columns:.7fr 1.3fr;gap:30px;align-items:center;background:#e9f1e4;border-radius:20px;overflow:hidden;margin-top:34px;padding:23px}
+.kit-image{align-self:stretch;border-radius:14px;overflow:hidden;min-height:220px}
+.kit-image img{height:100%;width:100%}
+.kit h3{font-size:30px;margin-bottom:10px}
+.kit p{font-size:14px;color:#4b6a63}
+.checklist{list-style:none;padding:0;margin:13px 0;display:grid;gap:9px}
+.checklist li{position:relative;padding-left:25px;line-height:1.5;font-size:14px}
+.checklist li:before{content:"✓";position:absolute;left:0;top:1px;display:grid;place-items:center;border-radius:50%;font-size:10px;width:17px;height:17px;background:#d8e7c7;color:#416a42;font-weight:900}
+.kit-delivery{border-top:1px solid #c9d9c8;margin-top:15px;padding-top:12px}
+.bonus-hero{display:grid;grid-template-columns:1.45fr .55fr;align-items:center;gap:15px;background:radial-gradient(ellipse at 90% 50%,#3d6652,transparent 65%),#153b3e;color:white;border-radius:24px;padding:42px}
+.bonus-hero h2{max-width:740px}
+.bonus-hero p{margin-top:20px;color:#c7d8ce;font-size:16px}
+.bonus-hero>img{aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 10px 18px #0a242263)}
+.bonus-hero .speaker{border-top:1px solid #496c61;padding-top:16px;color:#e8f4e3;margin-top:24px}
+.speaker b,.speaker span{display:block}
+.speaker span{font-size:13px;color:#afc4b8}
+.bonus-program{margin:22px 0 48px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.bonus-program details{border:1px solid #ccdbcd;border-radius:15px;background:#f8fbf6;padding:16px}
+.bonus-program summary{padding:0;align-items:flex-start}
+.bonus-program summary>div{flex:1}
+.bonus-program summary .kicker{display:block;margin-bottom:8px}
+.bonus-program summary strong{font-size:18px;letter-spacing:-.03em;display:block}
+.bonus-program .plus{height:27px;width:27px;font-size:18px}
+.bonus-content{font-size:13px;color:#4f6c63;padding-top:15px}
+.bonus-content ul{padding-left:18px;margin:0 0 12px}
+.bonus-content li{margin-bottom:5px}
+.calc{background:white;border:1px solid #d0ddcf;border-radius:24px;overflow:hidden;padding:32px}
+.calc-head{margin-bottom:25px}
+.calc-head h2{font-size:clamp(27px,3.4vw,44px);max-width:810px}
+.calc-head p{margin-top:12px;color:#5b776d;font-size:15px}
+.calc-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:32px}
+.calc-inputs{display:grid;gap:18px}
+.calc-control>div:first-child{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.calc-control label{font-weight:800;font-size:15px}
+.input-value{display:flex;align-items:center;gap:5px;border:1px solid #cbd9ce;border-radius:9px;background:#f5f8f2;padding:7px 11px}
+.input-value input{border:0;background:none;width:92px;text-align:right;color:var(--ink);font-weight:800;outline:0;font-size:18px}
+.input-value span{font-size:12px;color:#668478}
+input[type=range]{width:100%;appearance:none;height:7px;border-radius:10px;margin:16px 0 5px;background:linear-gradient(to right,#6b975f 0 var(--pos,20%),#dae4d8 var(--pos,20%) 100%);cursor:pointer}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:22px;height:22px;border-radius:50%;border:3px solid #e6f4cf;background:#47754c;box-shadow:0 1px 5px #365b3c55}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;border:3px solid #e6f4cf;background:#47754c}
+.range-label{display:flex;justify-content:space-between;color:#80958b;font-size:11px}
+#reset-calc{justify-self:start}
+.calc-output{background:linear-gradient(135deg,#193c3e,#0d292e);border-radius:17px;padding:25px;color:#ecf4e7;display:flex;flex-direction:column;justify-content:center;min-width:0}
+.calc-output>span{font-size:13px;color:#bbd1c6;font-weight:750}
+.calc-output>strong{font-size:clamp(35px,4.7vw,63px);color:var(--green);letter-spacing:-.06em;line-height:1.2;margin:8px 0 18px;font-weight:800;overflow-wrap:anywhere}
+.calc-output>strong.negative{color:#ffb08d}
+.calc-chart{display:flex;overflow:hidden;height:13px;background:#385d56;border-radius:10px;margin-bottom:20px}
+.calc-chart>div:first-child{background:#cfe897}
+.calc-chart>div:last-child{background:#f0b575}
+.calc-chart>div{transition:width .25s}
+.calc-row{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #496864;padding:12px 0;gap:8px;font-size:14px}
+.calc-row span{display:flex;align-items:center;gap:8px}
+.calc-row i{width:9px;height:9px;border-radius:50%;background:#cfe897}
+.calc-row:nth-of-type(3) i{background:#f0b575}
+.calc-row b{font-weight:800;font-size:18px;text-align:right}
+.calc-output p{font-size:11px;color:#b7cbbf;margin-top:10px}
+.pricing-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+.price-card{background:#f8fcf4;color:var(--ink);border-radius:23px;overflow:hidden;border:1px solid #cbd9c7;min-width:0}
+.price-card.pro{border:2px solid #eeae67;box-shadow:0 0 36px #f4ba5730;background:#fffaf0}
+.tariff-visual{position:relative;min-height:280px;background:linear-gradient(115deg,#dce9d8,#f4f8ee);display:grid;grid-template-columns:.95fr 1.05fr;align-items:center;gap:10px;padding:15px 20px 0 0;overflow:hidden}
+
+.master-person{background-position:1.2% 16.9%}
+.pro-person{aspect-ratio:430/350;background-size:388.84% 268.86%;background-position:58.3% 19.2%;border-radius:0}
+.tariff-title{position:relative;z-index:1;padding:12px 0;min-width:0}
+.tariff-title h3{font-size:clamp(25px,3.15vw,43px);letter-spacing:-.05em;line-height:1.05}
+.tariff-title p{font-size:12px;line-height:1.5;margin:10px 0 15px;color:#47675c;font-weight:700}
+.pro-visual{background:linear-gradient(110deg,#3b3129,#211e1b 65%);color:#fff3dc}
+.pro-visual p{color:#ecd7be}
+.pro-visual h3 em{color:#fbc887}
+.pro-badge{font-size:10px;font-weight:800;color:#3c2b19;background:#f0c17f;padding:5px 8px;border-radius:6px;margin-bottom:11px;width:max-content;max-width:100%}
+.battery{display:flex;align-items:center;gap:7px}
+.battery-body{display:flex;gap:2px;min-width:0;flex:1;border:1px solid #89ac6a;border-radius:6px;padding:3px;background:#89b47330;position:relative}
+.battery-body:after{content:"";position:absolute;width:3px;height:10px;right:-4px;top:50%;transform:translateY(-50%);background:#8aa975;border-radius:0 2px 2px 0}
+.battery-body i{height:17px;background:linear-gradient(#c0f284,#73a94b);border-radius:2px;flex:1;min-width:0;box-shadow:inset 0 1px 0 #fff6}
+.battery-body i.hot{background:linear-gradient(#ffce82,#f08e42)}
+.battery-body i.hot:last-child{background:linear-gradient(#fda866,#dd674b)}
+.pro-visual .battery-body{border-color:#d6a461;background:#f0b66f24}
+.battery strong{font-size:15px;font-weight:800;white-space:nowrap;margin-left:4px}
+.pro-visual .battery strong{color:#ffca87}
+.price-body{padding:27px}
+.price{font-size:clamp(37px,4.5vw,63px);font-weight:800;line-height:1.1;letter-spacing:-.06em;color:#193e37}
+.price span{font-size:.65em}
+.pro .price{color:#684925}
+.tariff-includes{margin:22px 0}
+.tariff-includes h4{font-size:20px;padding-bottom:14px;border-bottom:1px solid #d1ddce}
+.tariff-includes .checklist{gap:14px;margin:16px 0 0}
+.tariff-includes li{font-size:15px}
+.support-band{background:#e0ecda;padding:17px;border-radius:13px;margin:20px 0}
+.support-band strong{font-size:29px;letter-spacing:-.04em;color:#416c42}
+.support-band p{font-size:14px;color:#516c60}
+.price-body>.btn{display:flex;width:100%;margin-top:18px}
+.pro-perks{display:grid;gap:0;margin-top:6px}
+.pro-perks>div{display:flex;gap:11px;align-items:start;padding:13px 0;border-bottom:1px solid #e9dbc8}
+.pro-perks>div:last-child{border:0}
+.pro-perks>div>span{display:grid;place-items:center;flex:none;width:33px;height:33px;border-radius:9px;background:#f7e6cc;font-weight:800;font-size:18px;color:#9a672b}
+.pro-perks b{font-size:15px;line-height:1.4;display:block;font-weight:800}
+.pro-perks p{color:#7b6955;font-size:12px;line-height:1.5;margin-top:3px}
+.barnaul{padding:17px;background:#f7e6cb;border-radius:14px;display:grid;grid-template-columns:1fr 105px;gap:12px}
+.barnaul h4{margin:8px 0;font-size:21px;color:#674b2b}
+.barnaul p{font-size:12px;line-height:1.55;color:#715d45}
+.barnaul img{height:100%;border-radius:10px;object-position:center}
+.tag{display:inline-flex;border-radius:20px;background:#f4c985;font-size:10px;color:#5f4428;font-weight:800;padding:4px 10px}
+.value-difference{margin-top:24px;display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;background:#294847;border:1px solid #456463;padding:21px 26px;border-radius:15px}
+.value-difference strong{color:#f9c48a;letter-spacing:-.05em;font-size:clamp(32px,3.6vw,47px);white-space:nowrap;font-weight:800}
+.value-difference p{font-size:16px;color:#d8e5db}
+.pricing-note{font-size:12px;margin-top:17px;max-width:900px;color:#adc2b8}
+.club-list{gap:13px;margin-top:23px}
+.club-list li{font-size:17px}
+.club-grid>div:first-child>p{margin-top:20px;color:#5a776a}
+.club-visual{display:grid;grid-template-columns:1.15fr .85fr;grid-template-rows:180px 180px auto;gap:9px;background:#e4ede1;border-radius:20px;padding:12px}
+.club-visual figure{position:relative;overflow:hidden;border-radius:13px}
+.club-visual figure:first-child{grid-row:span 2}
+.club-visual img{width:100%;height:100%;object-fit:cover}
+.club-visual figcaption{position:absolute;left:9px;bottom:9px;background:#f7fcf2d9;color:#20443a;font-size:10px;font-weight:800;padding:6px 8px;border-radius:6px}
+.club-caption{grid-column:span 2;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 7px;font-size:11px;color:#58766b}
+.club-caption strong{font-size:15px;color:#21443e}
+.faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:start}
+.faq-grid>.reveal:first-child>p{margin:20px 0;color:#58736b}
+.faq-list{border-top:1px solid #c9d6cb}
+.faq-list summary{justify-content:space-between;font-size:18px;font-weight:800;padding:17px 0}
+.faq-list details>p{color:#47685e;padding:0 40px 18px 0;font-size:15px}
+.apply-section{background:radial-gradient(ellipse at 9% 78%,#315d50,transparent 60%),var(--deep)}
+.apply-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:58px;align-items:start}
+.apply-copy>p{font-size:18px;color:#c9d9d0;margin:20px 0 30px}
+.apply-photo{position:relative;border-radius:20px;overflow:hidden;height:280px;background:#718b7f}
+.apply-photo>img{width:100%;height:100%;object-position:center 35%}
+.apply-photo>div{position:absolute;bottom:12px;left:12px;display:grid;background:#143835e6;color:#eef6e6;padding:10px 13px;border-radius:9px}
+.apply-photo>div span{font-size:11px;color:#d3e2d4}
+.apply-form{padding:32px;border-radius:22px;background:#f5f8ee;color:var(--ink);display:grid;gap:15px}
+.apply-form h3{font-size:30px}
+.apply-form>p{font-size:14px;color:#58776a}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.apply-form label{display:block;font-size:12px;font-weight:800;line-height:1.45}
+.apply-form label span{color:#a95939}
+.apply-form input,.apply-form textarea,.apply-form select{display:block;width:100%;margin-top:6px;background:#fff;border:1px solid #cbdacb;border-radius:9px;padding:12px;color:#183d39;font-size:14px;min-width:0}
+.apply-form input::placeholder,.apply-form textarea::placeholder{color:#79948a}
+.apply-form .btn{width:100%}
+.apply-form .form-note{font-size:11px;line-height:1.5}
+.apply-form .invalid{border-color:#b9583a;background:#fff4ec}
+#form-message{border-radius:9px;padding:10px 13px;font-size:13px;background:#dfeccf;color:#365d39}
+#form-message.error{background:#f5dccc;color:#783c29}
+.footer{background:#0b2426;color:#d5e0d7;padding:24px 0;border-top:1px solid #395754}
+.footer>.wrap{display:flex;justify-content:space-between;align-items:center;gap:20px}
+.footer p{font-size:11px;color:#92aba0}
+.footer .brand{font-size:10px}
+.footer .text-btn{font-size:12px}
+.modal{background:#f5f8f1;color:var(--ink);border:0;padding:20px;border-radius:20px;width:min(760px,calc(100% - 26px));max-width:100%;max-height:calc(100dvh - 26px);overflow:auto;box-shadow:0 20px 90px #041e1d78}
+.modal::backdrop{background:#071c1dd9;backdrop-filter:blur(7px)}
+.modal-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:15px}
+.modal-head h3{font-size:23px}
+.modal-head button{display:grid;place-items:center;font-size:27px;width:42px;height:42px;flex:none;background:#dce7d9;border:0;border-radius:50%}
+.modal video{width:100%;max-height:65dvh;display:block;background:#0a1a1b;border-radius:12px}
+#video-note{font-size:13px;margin-top:11px;color:#58756a}
+.gallery-modal{width:min(900px,calc(100% - 26px))}
+.gallery-pages article{display:grid;grid-template-columns:.85fr 1.15fr;gap:25px;align-items:center}
+.gallery-pages img{max-height:65dvh;width:100%;object-fit:contain;background:#e1e8df;border-radius:12px}
+.gallery-pages h3{margin-bottom:12px}
+.gallery-pages p{font-size:15px;color:#45665d}
+.gallery-nav{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:15px}
+.gallery-nav .btn{min-height:40px;padding:8px 15px}
+#gallery-count{font-size:13px;font-weight:800}
+.js .reveal{opacity:0;transform:translateY(25px);transition:opacity .65s ease,transform .65s cubic-bezier(.21,.72,.24,1)}
+.js .reveal.is-visible{opacity:1;transform:none}
+@media(min-width:1450px){.hero h1{font-size:61px}}
+@media(max-width:1100px){.wrap{width:min(100% - 56px,1280px)}.nav nav{gap:14px}.nav nav a{font-size:12px}.nav{gap:14px}.brand{font-size:10px}.hero-grid{gap:30px;grid-template-columns:1.15fr .85fr}.hero-portrait{min-height:460px}.hero{padding-top:35px}.section{padding:78px 0}.section-head{gap:30px}.split{gap:38px}.first-img{height:420px}.case-photo{height:214px}.practice-image{height:195px}.tariff-visual{min-height:220px;padding-right:13px}.tariff-title p{font-size:11px}.price-body{padding:20px}.club-visual{grid-template-rows:145px 145px auto}}
+@media(max-width:850px){:root{--nav:64px}.wrap{width:calc(100% - 40px)}.nav-toggle{display:grid;gap:5px;place-content:center;background:transparent;border:1px solid #cbdaca;border-radius:10px;height:39px;width:41px;margin-left:auto;order:2}.nav-toggle span{display:block;width:20px;height:2px;background:#1a3e3a;transition:transform .2s}.nav-toggle[aria-expanded=true] span:first-child{transform:translateY(3.5px) rotate(45deg)}.nav-toggle[aria-expanded=true] span:last-child{transform:translateY(-3.5px) rotate(-45deg)}.nav-cta{order:1}.nav nav{display:none;position:absolute;top:var(--nav);left:0;right:0;padding:15px 20px 20px;background:#f8faf6;border-bottom:1px solid #cbd9ca;box-shadow:0 15px 30px #0c302522}.nav nav.open{display:grid;gap:0}.nav nav a{padding:12px 6px;font-size:15px;border-bottom:1px solid #dde6dd}.hero h1{font-size:clamp(35px,4.8vw,46px)}.hero-grid{gap:20px}.hero-copy{padding-top:4px}.portrait-top{font-size:9px;left:10px;top:10px}.hero-portrait{min-height:420px}.hero-portrait figcaption{padding:15px;gap:6px}.hero-portrait figcaption strong{font-size:19px}.hero-portrait figcaption span{font-size:11px}.hero-portrait figcaption img{width:37px;height:37px}.section{padding:65px 0}.section-head{grid-template-columns:1fr;gap:12px;margin-bottom:26px}.section-head>p{max-width:650px;font-size:15px}.feature-case{grid-template-columns:.82fr 1.18fr}.feature-copy{padding:23px}.feature-copy h3{font-size:28px}.story-steps>div{grid-template-columns:1fr;gap:2px}.story-steps p{font-size:13px}.case-grid,.three-grid,.format-grid{gap:10px}.case-body{padding:15px}.case-photo{height:184px}.case-body h3{font-size:25px}.practice-card>div:last-child{padding:15px}.practice-image{height:150px}.practice-card p{font-size:13px}.first-img{height:340px}.process-strip img{height:70px}.week-card{right:-10px}.split{gap:27px}.mentor-shot{height:330px}.format-copy{padding:14px}.format-copy h3{font-size:19px}.format-copy p{font-size:13px}.format-media{height:165px}.question-visual{padding:6px}.chat-windows{padding:8px}.inline-stat{justify-self:start;padding:10px 15px}.clinical-shell{grid-template-columns:1fr}.case-art{border-left:0;border-top:1px solid #c9dbcd}.case-map{max-height:410px}.clinical-copy{padding:22px}.equipment-layout{grid-template-columns:1.15fr .85fr}.equipment-summary{padding:20px}.equipment-cost{font-size:31px}.equipment-illustration{padding:12px}.equipment-summary p{font-size:14px}.kit{gap:20px}.bonus-hero{padding:27px}.bonus-program{grid-template-columns:1fr;gap:8px}.bonus-program details{padding:13px}.calc{padding:22px}.calc-grid{gap:18px}.calc-output{padding:18px}.calc-control label{font-size:13px}.input-value input{width:65px;font-size:16px}.tariff-visual{grid-template-columns:.8fr 1fr;min-height:190px;gap:5px}.tariff-title h3{font-size:27px}.tariff-title p{font-size:10px}.battery strong{font-size:12px}.battery-body i{height:13px}.pro-badge{font-size:9px}.pricing-grid{gap:10px}.price-body{padding:16px}.tariff-includes li{font-size:13px}.pro-perks b{font-size:13px}.barnaul{grid-template-columns:1fr}.barnaul img{height:110px}.faq-grid{gap:25px;grid-template-columns:.7fr 1.3fr}.apply-grid{gap:25px}.apply-form{padding:21px}.form-grid{grid-template-columns:1fr}.apply-photo{height:220px}}
+@media(max-width:625px){:root{--nav:61px}.wrap{width:calc(100% - 32px)}.nav{gap:8px}.brand img{height:35px;width:35px}.brand{gap:7px;font-size:8.5px;max-width:160px}.nav-cta.btn{font-size:10px;padding:7px 9px;min-height:34px;gap:5px}.nav-cta span{font-size:15px}.nav-toggle{width:36px;height:34px;margin:0}.hero{padding:25px 0 15px}.hero-grid{grid-template-columns:1fr;gap:22px}.hero-copy{padding:0}.hero .eyebrow{font-size:10px;margin-bottom:13px;letter-spacing:.1em}.course-title{font-size:17px;margin-bottom:15px}.hero h1{font-size:clamp(32px,8.35vw,47px);letter-spacing:-.045em}.hero h1 em{margin-top:7px}.hero-lead{font-size:15px;margin-top:17px}.hero-cont{font-size:13px}.actions{gap:15px;margin-top:21px}.actions .btn{font-size:13px;min-height:48px;padding:13px 15px}.actions .text-btn{font-size:12px}.hero-portrait{min-height:0;aspect-ratio:1.04;max-height:450px;order:1}.hero-portrait>img{object-position:center 41%}.portrait-top{font-size:10px;top:14px;left:14px}.hero-portrait figcaption{padding:20px}.hero-portrait figcaption strong{font-size:24px}.hero-stats{margin-top:23px}.hero-stats>div{padding:13px 8px 3px}.hero-stats strong{font-size:34px;display:block}.hero-stats strong span{font-size:14px;display:block;margin-top:1px;line-height:1.15}.hero-stats p{font-size:10px;line-height:1.45;margin-top:7px}.section{padding:52px 0}.eyebrow{font-size:10px;margin-bottom:12px;letter-spacing:.105em}.section-head{margin-bottom:23px}h2{font-size:clamp(32px,8.5vw,43px);line-height:1.13}.section-head>p{font-size:14px}.feature-case{grid-template-columns:1fr;border-radius:17px}.case-person{min-height:320px;max-height:390px}.case-person img{object-position:center 37%}.feature-copy{padding:19px}.feature-copy h3{font-size:27px}.result-number{font-size:57px}.result-caption{font-size:13px;margin-bottom:16px}.story-steps{gap:11px;margin-bottom:18px}.story-steps>div{padding-top:9px}.feature-copy .btn{font-size:12px;padding:12px 13px;gap:10px;min-height:47px;width:100%}.case-grid,.three-grid,.format-grid{grid-template-columns:1fr;gap:13px;margin-top:16px}.case-photo{height:240px}.case-photo img{object-position:center 37%}.case-body{padding:18px}.case-body h3{font-size:30px}.mini-steps{font-size:13px}.split{grid-template-columns:1fr;gap:24px}.first-pair .split-copy{grid-row:1}.split-copy>p{margin:16px 0;font-size:15px}.first-img{height:340px}.week-card{top:12px;right:12px;padding:13px}.week-card strong{font-size:38px}.week-card span{font-size:11px}.process-strip img{height:90px}.first-pair .split-copy .process-labels{font-size:10px}.big-stat{gap:13px;margin:21px 0}.big-stat span{font-size:86px}.big-stat p{font-size:14px}.lead{font-size:16px}.mentor-shot{height:270px}.center-play{width:58px;height:58px;font-size:20px}.feedback-points h3{font-size:19px}.practice-image{height:210px}.practice-card>div:last-child{padding:18px}.practice-card h3{font-size:26px}.practice-card p{font-size:14px}.audience{grid-template-columns:1fr;margin-top:24px;padding-top:18px;gap:13px}.audience span,.more-cases span{font-size:11px;padding:9px 10px}.format-media{height:210px}.format-copy{padding:17px}.format-copy h3{font-size:24px}.format-copy p{font-size:14px}.record-bar{padding:15px;gap:10px;align-items:start}.record-bar .round-icon{width:32px;height:32px;font-size:12px}.record-bar h3{font-size:18px}.record-bar p{font-size:13px}.program-actions{font-size:12px}.program-list summary{gap:10px;padding:17px 0}.program-list summary .step-num{flex-basis:45px;font-size:10px}.program-list summary strong{font-size:17px}.plus{width:28px;height:28px;font-size:18px}.module-content{padding:0 4px 20px 52px}.module-grid{grid-template-columns:1fr;gap:14px}.module-grid ul,.module-grid p{font-size:13px}.module-meta{font-size:12px;margin-bottom:15px}.program-bottom{flex-direction:column;align-items:start;padding:17px}.program-bottom .btn{min-height:43px;padding:12px 15px;font-size:13px}.clinical-copy{padding:15px}.tabs{margin-bottom:15px}.tabs button{font-size:11px;padding:9px 6px}.clinical-copy h3{font-size:24px}.clinical-copy p{font-size:14px}.clinical-legend{margin-top:8px}.case-art{padding:12px 5px 13px}.board-head{padding:0 6px;font-size:10px}.case-map{min-height:0}.board-foot{font-size:10px}.more-cases{grid-template-columns:1fr;gap:12px}.equipment-layout{grid-template-columns:1fr}.equipment-illustration{padding:11px}.equipment-summary{padding:17px}.equipment-cost{font-size:39px}.supplier-list summary{grid-template-columns:1fr auto auto;gap:8px}.supplier-list summary strong{font-size:15px}.supplier-list summary small{grid-row:2;grid-column:1 / 4;margin-top:-3px}.supplier-list summary .equip-price{font-size:11px}.supplier-list summary .plus{height:26px;width:26px}.supplier-content{padding:0 0 14px}.supplier-links{grid-template-columns:1fr}.kit{grid-template-columns:1fr;padding:15px;gap:18px}.kit-image{min-height:0;height:195px}.kit h3{font-size:26px}.bonus-hero{grid-template-columns:1fr;padding:20px;gap:2px;background:radial-gradient(ellipse at 75% 100%,#3d6652,transparent 65%),#153b3e}.bonus-hero p{font-size:14px;margin-top:14px}.bonus-hero>img{height:155px;width:auto;justify-self:center;max-width:100%}.bonus-program{margin-bottom:30px}.calc{padding:17px;border-radius:18px}.calc-head{margin-bottom:17px}.calc-head h2{font-size:30px}.calc-head p{font-size:13px}.calc-grid{grid-template-columns:1fr;gap:20px}.calc-control label{font-size:14px}.calc-output>strong{font-size:48px}.calc-output{padding:18px}.pricing-grid{grid-template-columns:1fr;gap:22px}.price-card{border-radius:18px}.tariff-visual{min-height:205px;grid-template-columns:.9fr 1fr;gap:8px}.tariff-title h3{font-size:33px}.tariff-title p{font-size:12px}.battery-body i{height:15px}.battery strong{font-size:12px}.price-body{padding:20px}.price{font-size:48px}.tariff-includes li{font-size:14px}.pro-perks b{font-size:14px}.barnaul{grid-template-columns:1fr 83px}.barnaul img{height:100%}.value-difference{grid-template-columns:1fr;gap:4px;padding:16px}.value-difference p{font-size:14px}.club-visual{grid-template-rows:145px 145px auto}.club-list li{font-size:15px}.faq-grid{grid-template-columns:1fr;gap:22px}.faq-grid>.reveal:first-child>p{margin:13px 0;font-size:15px}.faq-list summary{font-size:16px;gap:10px;padding:15px 0}.faq-list details>p{font-size:14px;padding-right:0}.apply-grid{grid-template-columns:1fr;gap:21px}.apply-copy>p{font-size:15px;margin:15px 0 19px}.apply-photo{height:205px}.apply-form{padding:18px;gap:13px}.apply-form h3{font-size:25px}.apply-form input,.apply-form select,.apply-form textarea{font-size:16px}.form-grid{grid-template-columns:1fr}.footer>.wrap{flex-wrap:wrap;gap:14px}.footer .brand{max-width:none}.footer p{order:2;width:100%}.gallery-pages article{grid-template-columns:1fr;gap:12px}.gallery-pages img{max-height:45dvh}.modal{padding:14px}.modal-head h3{font-size:19px}.gallery-pages h3{font-size:22px}.gallery-pages p{font-size:13px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}.js .reveal{opacity:1;transform:none}.motion-gif{display:none}.still-image{display:block}}
+
+.process-demo{position:relative;padding:0;border:0;border-radius:10px;overflow:hidden;background:#d3d9d0;text-align:left}.process-demo img{width:100%;height:100px;object-fit:cover}.process-demo span{position:absolute;bottom:5px;right:5px;display:grid;place-items:center;width:25px;height:25px;border-radius:50%;background:#cfe897;color:#203e34;font-size:10px;box-shadow:0 2px 6px #0003}.author-context{font-size:13px;color:#b8cec1;margin-top:12px;padding-left:13px;border-left:2px solid #769b6e}.bonus-note{background:#e8efe2;border-radius:12px;padding:13px 15px;margin:-34px 0 32px;font-size:12px;color:#557267}.device-scene{height:100%;width:100%;position:relative;display:grid;place-items:center;background:radial-gradient(ellipse at center,#e6f0e2,#9fbeb1)}.laptop-frame{position:absolute;top:15%;left:8%;width:77%;height:71%;background:#172a2c;border:5px solid #203f3e;border-bottom-width:10px;border-radius:7px;box-shadow:0 10px 20px #153c3a37}.laptop-frame>div{height:100%;overflow:hidden;border-radius:3px}.laptop-frame:after{content:"";position:absolute;left:-9%;bottom:-12px;width:118%;height:7px;background:#81928f;border-radius:0 0 30px 30px}.device-scene img{object-fit:cover;height:100%;width:100%}.phone-frame{position:absolute;right:8%;bottom:9%;height:55%;width:22%;overflow:hidden;border:4px solid #203c3b;border-radius:12px;background:#233e3c;box-shadow:0 7px 12px #163c3935}.phone-frame img{object-fit:cover;object-position:68% center}.format-media:has(.device-scene) .center-play{left:44%;top:48%;width:49px;height:49px;font-size:17px}
+@media(max-width:850px){.process-demo img{height:70px}}@media(max-width:625px){.process-demo img{height:90px}.bonus-note{margin:-18px 0 24px}}
+
+.pro-person{clip-path:polygon(0 21%,51% 21%,51% 0,85% 0,100% 17%,100% 100%,0 100%)}
+</style>
+<style>#stories .case-person img{object-position:46% 37%}
+#stories .story-steps,#stories .mini-steps{gap:6px;border:0}
+#stories [data-pin]{display:block;position:relative;padding:13px 12px 13px 52px;border:0;border-radius:12px;background:#eff2ed;color:#294841;line-height:1.45}
+#stories [data-pin]::before{content:attr(data-pin);position:absolute;left:11px;top:12px;width:30px;height:30px;display:grid;place-items:center;border:1px solid #97ada5;border-radius:50%;font-weight:800}
+#stories [data-pin]:nth-child(2){background:#e2eee8}
+#stories [data-pin]:nth-child(2)::before{background:#367363;color:white;font-size:19px}
+#stories [data-pin]:last-child{background:#173f39;color:white}
+#stories [data-pin]:last-child::before{background:#cff080;color:#193e34}
+#stories [data-pin] :is(span,b){display:block;font-weight:800;font-size:13px;padding:0;margin-bottom:4px;color:inherit}
+#stories [data-pin]:last-child :is(span,b){color:#d4f496}
+#stories [data-pin] p{color:inherit}
+#practice .audience{display:block}
+#practice .audience>div{display:grid;grid-template-columns:repeat(3,1fr);margin-top:20px;gap:15px}
+.audience p{padding:21px;background:white;border-radius:16px;font-size:15px}
+.audience b{display:block;margin-bottom:10px;font-size:17px}
+#format .realchat{height:auto;position:relative;display:block;background:white}
+.realchat b{display:block;color:white;background:#327ea6;padding:7px 16px;font-size:13px}
+#format .realchat img{display:block;position:static;width:100%;height:auto;object-fit:contain}
+#format .format-media{height:auto;aspect-ratio:1.32;width:100%;overflow:hidden}
+#format .realchat{aspect-ratio:auto}
+#program details[hidden],.equipment-layout[data-mode=basic] .extra{display:none!important}
+.showmore{margin-top:26px}
+#expand-program{width:100%;min-height:75px;font-size:clamp(16px,2vw,22px)}
+#program details{scroll-margin:90px}
+.tools{display:grid;margin:18px 0}
+.tools button{background:transparent;border:0;text-align:left;padding:10px;border-radius:9px;color:inherit;font:inherit;cursor:pointer}
+.tools button:before{content:'–  '}
+.tools button.lit,.tools button:hover{background:#cef18b;color:#143933}
+.hit{cursor:pointer;pointer-events:all}
+.hit.lit{fill:#cfff6c55;stroke:#206858;stroke-width:4}
+#pricing .barnaul{display:block;padding:24px}
+.barnaul b{display:block;margin-top:12px}
+.doctor{align-self:center;max-width:205px;margin:auto;width:100%}
+.doctor svg{display:block}
+@keyframes pulseLine{from{stroke-dashoffset:225}to{stroke-dashoffset:-220}}
+@media(prefers-reduced-motion:no-preference){.beat{stroke-dasharray:210 220;animation:pulseLine 3s linear infinite}}
+#apply .apply-grid{display:block;max-width:930px;text-align:center}
+#apply .apply-copy{position:static;margin:auto}
+#apply h2{margin-inline:auto}
+#signup{margin-top:20px}
+#signup[aria-disabled]{cursor:default}
+#apply #preview{font-size:14px;margin:15px auto}
+@media(max-width:760px){#practice .audience>div{grid-template-columns:1fr}.doctor{max-width:145px}#equipment .tabs button{font-size:12px;padding:10px 6px;white-space:normal}}
+.price-card.master{border-width:2px}
+#stories .case-person img{transform:scale(1.05);transform-origin:47% 22%}
+#stories .case-person .video-float{z-index:3}
+#pricing .tariff-visual{grid-template-columns:42% 1fr}
+#pricing .tariff-title{min-width:0}
+#pricing .doctor{display:grid;place-items:center}
+#pricing .doctor svg{height:auto}
+</style>
+<style>#stories .case-person img{object-position:46% 37%}
+#stories .story-steps,#stories .mini-steps{gap:6px;border:0}
+#stories [data-pin]{display:block;position:relative;padding:13px 12px 13px 52px;border:0;border-radius:12px;background:#eff2ed;color:#294841;line-height:1.45}
+#stories [data-pin]::before{content:attr(data-pin);position:absolute;left:11px;top:12px;width:30px;height:30px;display:grid;place-items:center;border:1px solid #97ada5;border-radius:50%;font-weight:800}
+#stories [data-pin]:nth-child(2){background:#e2eee8}
+#stories [data-pin]:nth-child(2)::before{background:#367363;color:white;font-size:19px}
+#stories [data-pin]:last-child{background:#173f39;color:white}
+#stories [data-pin]:last-child::before{background:#cff080;color:#193e34}
+#stories [data-pin] :is(span,b){display:block;font-weight:800;font-size:13px;padding:0;margin-bottom:4px;color:inherit}
+#stories [data-pin]:last-child :is(span,b){color:#d4f496}
+#stories [data-pin] p{color:inherit}
+#practice .audience{display:block}
+#practice .audience>div{display:grid;grid-template-columns:repeat(3,1fr);margin-top:20px;gap:15px}
+.audience p{padding:21px;background:white;border-radius:16px;font-size:15px}
+.audience b{display:block;margin-bottom:10px;font-size:17px}
+#format .realchat{height:auto;position:relative;display:block;background:white}
+.realchat b{display:block;color:white;background:#327ea6;padding:7px 16px;font-size:13px}
+#format .realchat img{display:block;position:static;width:100%;height:auto;object-fit:contain}
+#format .format-media{height:auto;aspect-ratio:1.32;width:100%;overflow:hidden}
+#format .realchat{aspect-ratio:auto}
+#program details[hidden],.equipment-layout[data-mode=basic] .extra{display:none!important}
+.showmore{margin-top:26px}
+#expand-program{width:100%;min-height:75px;font-size:clamp(16px,2vw,22px)}
+#program details{scroll-margin:90px}
+.tools{display:grid;margin:18px 0}
+.tools button{background:transparent;border:0;text-align:left;padding:10px;border-radius:9px;color:inherit;font:inherit;cursor:pointer}
+.tools button:before{content:'–  '}
+.tools button.lit,.tools button:hover{background:#cef18b;color:#143933}
+.hit{cursor:pointer;pointer-events:all}
+.hit.lit{fill:#cfff6c55;stroke:#206858;stroke-width:4}
+#pricing .barnaul{display:block;padding:24px}
+.barnaul b{display:block;margin-top:12px}
+.doctor{align-self:center;max-width:205px;margin:auto;width:100%}
+.doctor svg{display:block}
+@keyframes pulseLine{from{stroke-dashoffset:225}to{stroke-dashoffset:-220}}
+@media(prefers-reduced-motion:no-preference){.beat{stroke-dasharray:210 220;animation:pulseLine 3s linear infinite}}
+#apply .apply-grid{display:block;max-width:930px;text-align:center}
+#apply .apply-copy{position:static;margin:auto}
+#apply h2{margin-inline:auto}
+#signup{margin-top:20px}
+#signup[aria-disabled]{cursor:default}
+#apply #preview{font-size:14px;margin:15px auto}
+@media(max-width:760px){#practice .audience>div{grid-template-columns:1fr}.doctor{max-width:145px}#equipment .tabs button{font-size:12px;padding:10px 6px;white-space:normal}}
+.price-card.master{border-width:2px}
+#stories .case-person img{transform:scale(1.05);transform-origin:47% 22%}
+#stories .case-person .video-float{z-index:3}
+#pricing .tariff-visual{grid-template-columns:42% 1fr}
+#pricing .tariff-title{min-width:0}
+#pricing .doctor{display:grid;place-items:center}
+#pricing .doctor svg{height:auto}
+</style><style>.hero-grid{align-items:center;gap:clamp(16px,2.4vw,36px);grid-template-columns:1.16fr .84fr}
+.hero-portrait{background:none;box-shadow:none;border-radius:0;min-height:0;max-height:none;overflow:visible;display:flex;flex-direction:column;justify-content:center;aspect-ratio:auto}
+.hero-portrait:after{display:none}
+.hero-portrait .scene{display:block;width:110%;height:auto;max-width:none;margin-inline:-5%;overflow:visible}
+.hero-portrait figcaption{position:relative;inset:auto;align-items:center;padding:0 10%;margin-top:-4px}
+.hero-portrait figcaption small{display:block;font-size:11px;font-weight:700;color:#d5ec9a;margin-bottom:4px}
+.hero-portrait figcaption strong{display:block}
+.brand img,.hero-portrait figcaption img{border-radius:0;object-fit:fill;clip-path:circle(39.4% at 50.75% 48.8%);aspect-ratio:133/123;height:auto;transform:scale(1.26) translate(-.75%,1.2%);flex:none}
+.hero-stats{margin-top:30px}
+[aria-disabled=true]{cursor:default}
+@media(min-width:626px) and (max-width:920px){.hero-portrait figcaption{padding:0 3%}.hero-portrait .scene{width:116%;margin-inline:-8%}}
+@media(max-width:625px){.hero-grid{grid-template-columns:1fr;gap:8px}.hero-portrait{width:100%;max-width:430px;margin:auto}.hero-portrait figcaption{padding:0 6%}.hero-portrait .scene{width:105%;margin-inline:-2.5%}}
+</style><style>.hero-portrait .avatar-v{display:block;width:94%;max-width:480px;aspect-ratio:1;height:auto;margin:0 auto 24px;overflow:hidden}.hero-portrait figcaption{margin-top:0}@media(max-width:625px){.hero-portrait .avatar-v{width:91%;margin:12px auto 18px}}</style><style>
+#hero figcaption{display:block;text-align:center;padding:0;width:100%}
+#hero figcaption span{display:block;margin-top:3px}
+@media(min-width:626px){
+#hero .hero-grid{align-items:start}
+#hero .hero-portrait{padding-top:var(--offset,90px);width:100%;min-width:0}
+#hero .avatar-v{width:min(100%,var(--diameter,320px));height:auto;max-width:none;margin:0 auto 18px}
+}
+</style><meta name="robots" content="noindex,nofollow"><meta name="description" content="Курс Виктора Сылкина по изготовлению бескаркасных стелек. Обучение в группе до 10 человек или индивидуально."><link rel="icon" href="assets/logo.png"><link rel="stylesheet" href="master.css"></head>
+<body>
+<a href="#main" class="skip">К содержанию</a>
+<header class="header"><div class="wrap nav">
+<a href="./index.html" class="brand" aria-label="На главную Академии"><img src="assets/logo.png" alt=""><span>Академия ортопедического<br>мастерства <b>Виктора Сылкина</b></span></a>
+<button class="nav-toggle" aria-label="Открыть меню" aria-expanded="false" aria-controls="navlinks"><span></span><span></span></button>
+<nav id="navlinks" aria-label="Главное меню"><a href="./index.html#courses">Все курсы</a><a href="#stories">Результаты</a><a href="#program">Программа</a><a href="#equipment">Оборудование</a><a href="#pricing">Тарифы</a><a href="#faq">Вопросы</a></nav>
+<a href="https://forms.gle/aRn8ni2Rj5EqpNYN7" target="_blank" rel="noopener noreferrer" class="btn small nav-cta">Предзапись <span>↗</span></a>
+</div><div class="reading-progress" aria-hidden="true"></div></header>
+<main id="main">
+<!-- 01 -->
+<section id="hero" class="hero dark">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="live-dot"></span> ОНЛАЙН-КУРС · СТАРТ 28 ФЕВРАЛЯ 2027</div>
+        <p class="course-title">Мастер бескаркасных стелек <b>3.0</b></p>
+        <h1>Освойте изготовление индивидуальных бескаркасных стелек и начните зарабатывать на этом <em>от 100 000 ₽ в месяц</em></h1>
+        <p class="hero-lead">За 6 недель обучения освоите методику Виктора Сылкина, выполните 3 практические работы в группе или 10+ индивидуально и получите личную обратную связь от автора курса.</p>
+        <p class="hero-cont">После выпуска Виктор продолжит поддерживать вас: от 1 до 12 месяцев в зависимости от выбранного тарифа.</p>
+        <div class="actions"><a href="https://forms.gle/aRn8ni2Rj5EqpNYN7" target="_blank" rel="noopener noreferrer" class="btn">Заполнить анкету <span>↗</span></a><a href="#program" class="text-btn">Смотреть программу <span>↓</span></a></div>
+      </div>
+      <figure class="hero-portrait">
+        <svg class="avatar-v" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="86 112 240 240" role="img" aria-label="Виктор Сылкин"><defs><clipPath id="round-v"><circle cx="206" cy="232" r="120"/></clipPath></defs><image clip-path="url(#round-v)" x="0" y="0" width="420" height="560" xlink:href="assets/victor.png"/></svg>
+        
+        <figcaption><div><small>Автор и наставник курса</small><strong>Виктор Сылкин</strong><span>Врач травматолог-ортопед</span></div></figcaption>
+      </figure>
+    </div>
+    <div class="hero-stats"><div><strong>6<span> недель</span></strong><p>Обучение на SkillSpace</p></div><div><strong>6<span> эфиров</span></strong><p>Лично с Виктором</p></div><div><strong>3 / 10+</strong><p>Работ в группе / индивидуально</p></div></div>
+  </div>
+</section>
+<!-- 02 -->
+<section id="stories" class="paper section"><div class="wrap">
+  <div class="section-head reveal"><div><div class="eyebrow">Истории учеников</div><h2>Одна новая услуга.<br>Разные истории <em>роста.</em></h2></div><p>От первого изготовления до уверенности в сложных коррекциях и дополнительного дохода.</p></div>
+  <article class="feature-case reveal">
+    <div class="case-person">
+      <img src="assets/image-5.webp" alt="Мурад Косымов, реабилитолог" loading="lazy">
+      <button class="video-float play-trigger" data-video="murad-web.mp4" data-title="Мурад Косымов — видеоотзыв"><span class="play-icon">▶</span><span>Смотреть отзыв<br><small>0:25</small></span></button>
+    </div>
+    <div class="feature-copy"><p class="kicker">Мурад Косымов · Реабилитолог, Москва</p><h3>Усилил основную практику новой технологией</h3><div class="result-number">80–150 <span>тыс. ₽</span></div><p class="result-caption">дополнительного дохода в месяц от стелек</p>
+      <div class="story-steps"><div data-pin="А"><span>Старт · С чем пришёл</span><p>Уже работал в реабилитации, хотел расширить профессиональные возможности, чтобы ещё эффективнее помогать пациентам.</p></div><div data-pin="↗"><span>На курсе · Чему научился</span><p>Освоил изготовление индивидуальных бескаркасных стелек и начал продавать их уже во время обучения.</p></div><div data-pin="Б"><span>Результат</span><p>Внедрил дополнительную услугу в основную практику. Его главный профиль по-прежнему реабилитация.</p></div></div>
+      <button class="btn outline" data-gallery="murad-case">Посмотреть один из клинических случаев Мурада <span>↗</span></button>
+    </div>
+  </article>
+  <div class="case-grid reveal">
+    <article class="case-card"><button class="case-photo play-trigger" data-video="katrin-web.mp4" data-title="Екатерина — видеоотзыв"><img src="assets/image-6.webp" alt="Екатерина, подолог" loading="lazy"><span class="photo-play"><span class="play-icon">▶</span> 0:39</span></button><div class="case-body"><p class="kicker">Екатерина · Подолог, Алдан</p><h3>100+ пар стелек</h3><p class="case-sub">И уверенность в сложных коррекциях</p><div class="mini-steps"><p data-pin="А"><b>Старт · С чем пришла</b>После другого обучения остались вопросы по клиньям и коррекциям.</p><p data-pin="↗"><b>На курсе · Чему научилась</b>Выбирать и сочетать корректирующие элементы.</p><p data-pin="Б"><b>Результат</b>Более 100 пар и новая платная услуга - диагностика на плантоскопе.</p></div></div></article>
+    <article class="case-card"><div class="case-photo"><img src="assets/image-7.webp" alt="Александр, выпускник" loading="lazy"></div><div class="case-body"><p class="kicker">Александр · Пенза</p><h3>≈ 30 000 ₽</h3><p class="case-sub">Дополнительно к работе в клинике</p><div class="mini-steps"><p data-pin="А"><b>Старт · С чем пришёл</b>Учился в медицинском университете.</p><p data-pin="↗"><b>На курсе · Чему научился</b>Изготовлению индивидуальных стелек.</p><p data-pin="Б"><b>Результат</b>Сейчас работает в клинике по найму и получает дополнительный доход от стелек.</p></div></div></article>
+    <article class="case-card"><div class="case-photo"><img src="assets/image-8.webp" alt="Наталья Бурцева, подолог" loading="lazy"></div><div class="case-body"><p class="kicker">Наталья Бурцева · Подолог, Саратов</p><h3>Клиенты возвращаются</h3><p class="case-sub">За следующей парой стелек</p><div class="mini-steps"><p data-pin="А"><b>Старт · С чем пришла</b>Уже работала со своей клиентской базой.</p><p data-pin="↗"><b>На курсе · Чему научилась</b>Изготовлению персональных стелек.</p><p data-pin="Б"><b>Результат</b>Клиенты возвращаются снова и снова, Наталья готова пройти ещё один курс Виктора.</p></div></div></article>
+  </div>
+</div></section>
+<!-- 03 -->
+<section id="first-pair" class="section white"><div class="wrap split first-pair reveal">
+ <div class="first-visual"><figure class="first-img"><img src="assets/image-9.webp" alt="Первая пара стелек, изготовленная ученицей Екатериной" loading="lazy"><figcaption>Работа ученицы потока 2.0</figcaption></figure><div class="week-card"><span>Вторая неделя обучения</span></div></div>
+ <div class="split-copy"><div class="eyebrow">От теории к делу</div><h2>Изготовьте свою первую пару стелек уже на <em>второй неделе</em> обучения</h2><p>Виктор специально просит изготовить стельки для себя, чтобы вы на собственном опыте почувствовали изменения и поняли, что будет ощущать ваш будущий клиент. Так вы глубже освоите методику и сможете увереннее работать с клиентами.</p><div class="process-strip"><button class="process-demo play-trigger" data-video="student.mp4" data-title="Как Екатерина изготовила первую пару" data-note="Реальный фрагмент истории ученицы из Прокопьевска."><img src="assets/image-10.gif" alt="Разметка заготовки ученицей Екатериной" class="motion-gif" loading="lazy"><img src="assets/image-11.webp" alt="Разметка заготовки" class="still-image" loading="lazy"><span>▶</span></button><img src="assets/image-12.webp" alt="Установка валика" loading="lazy"><img src="assets/image-13.webp" alt="Готовая пара" loading="lazy"></div><div class="process-labels"><span>Разметка</span><span>Установка</span><span>Готовая пара</span></div></div>
+</div></section>
+<!-- 04 -->
+<section id="feedback" class="section dark"><div class="wrap split feedback-grid">
+ <div class="reveal"><div class="eyebrow bright">Личное участие автора</div><h2>Виктор проверит работу <em>КАЖДОГО</em> ученика курса!</h2><div class="big-stat"><span>100%</span><p>участников получают персональную проверку практики</p></div><p class="lead muted-light">У каждого участника группы будет 3 работы с личной проверкой Виктора. При индивидуальном обучении — 10+ работ.</p><div class="feedback-points"><article><h3>Индивидуальный видеоразбор</h3><p>Если работа не разобрана на вебинаре, Виктор записывает персональный разбор с комментариями и рекомендациями.</p></article><article><h3>Разбор на вебинаре</h3><p>Если вы присутствуете на эфире и хватает времени на разбор, можете обсудить работу с Виктором и задать дополнительные вопросы.</p></article></div></div>
+ <div class="reveal"><button class="media-button mentor-shot play-trigger" data-video="mentor.mp4" data-title="Личный видеоразбор" data-note="Виктор обсуждает размер метатарзальных валиков и установку антивальгусного коска."><img src="assets/image-14.webp" alt="Виктор на персональном видеоразборе" loading="lazy"><span class="center-play">▶</span><span class="media-info"><b>Так выглядит проверка работы</b><small>Фрагмент реального видеоразбора · 0:12</small></span></button><div class="assurance"><span class="check">✓</span> Каждая практическая работа будет проверена. Формат зависит от того, когда и как проходит разбор.</div></div>
+</div></section>
+<!-- 05 -->
+<section id="practice" class="section paper"><div class="wrap"><div class="section-head reveal"><div><div class="eyebrow">Практика на обоих тарифах</div><h2>Три этапа<br><em>практики</em></h2></div><p>От базовой пары до сложных коррекций и сопровождения клиента после выдачи стелек.</p></div>
+<div class="three-grid reveal">
+<article class="practice-card"><div class="practice-image"><img src="assets/image-9.webp" alt="Готовая первая пара Екатерины" loading="lazy"><span>Практика 1</span></div><div><h3>Базовая пара</h3><p>Изготовите стельки с метатарзальным валиком и покажете, как они сидят в обуви.</p></div></article>
+<article class="practice-card"><div class="practice-image"><img src="assets/image-15.webp" alt="Стелька с корректирующими элементами" loading="lazy"><span>Практика 2</span></div><div><h3>Работа с коррекцией</h3><p>Подберёте элементы под задачу клиента. Объясните Виктору, что выбрали и почему.</p></div></article>
+<article class="practice-card"><div class="practice-image"><img src="assets/image-16.webp" alt="Виктор Сылкин за компьютером" loading="lazy"><span>Практика 3</span></div><div><h3>Сопровождение клиента</h3><p>Составите план контрольного визита, уточните ощущения после носки и определите, нужна ли доработка.</p></div></article>
+</div>
+<div class="audience reveal"><h3>Кому подойдёт курс?</h3><div><p><b>Никогда не делали стельки</b>Начнёте с осмотра стопы и изготовите первую пару для себя.</p><p><b>Направляете клиентов к другим мастерам</b>Научитесь самостоятельно формовать стельки и проверять посадку в обуви.</p><p><b>Уже делаете стельки</b>Разберёте, как сочетать корректирующие элементы и дорабатывать пару после примерки.</p></div></div>
+</div></section>
+<!-- 06 -->
+<section id="format" class="section white"><div class="wrap"><div class="section-head reveal"><div><div class="eyebrow">Формат обучения</div><h2>Как проходят занятия<br>и <em>прямые эфиры</em></h2></div><div class="inline-stat"><strong>6 <span>недель</span> = 6 <span>эфиров</span></strong><p>С Виктором лично</p></div></div>
+<div class="format-grid reveal">
+ <article><button class="media-button format-media play-trigger" data-video="lesson.mp4" data-title="Фрагмент практического урока" data-note="Разметка заготовки перед изготовлением стельки."><div class="device-scene"><div class="laptop-frame"><div><img src="assets/image-17.gif" alt="Реальный фрагмент урока: разметка заготовки" loading="lazy" class="motion-gif"><img src="assets/image-18.webp" alt="Разметка заготовки" class="still-image" loading="lazy"></div></div><div class="phone-frame"><img src="assets/image-18.webp" alt="Фрагмент урока на телефоне" loading="lazy"></div></div><span class="center-play">▶</span></button><div class="format-copy"><span>01</span><h3>Изучаете уроки на платформе SkillSpace</h3><p>Смотрите лекции и обучающие видео с компьютера или телефона. Можно остановить урок и продолжить с того же места. Для занятий со смартфона есть приложение Skillspace для Android и iOS.</p></div></article>
+ <article><div class="format-media realchat"><b>➤　Telegram · Общение</b><img alt="Участницы обсуждают нагрев заготовок" src="assets/image-19.png"></div><div class="format-copy"><span>02</span><h3>Записываете вопросы</h3><p>Отправляйте вопросы по урокам и фотографии своих работ в закрытую группу потока в Telegram.</p></div></article>
+ <article><button class="media-button format-media play-trigger" data-video="conversation.mp4" data-title="Фрагмент прямого эфира с Виктором"><img src="assets/image-20.jpeg" alt="Фрагмент вебинара Виктора" loading="lazy"><span class="center-play">▶</span></button><div class="format-copy"><span>03</span><h3>Обсуждаете вопросы с Виктором</h3><p>В конце каждой учебной недели проходит прямой эфир. Виктор отвечает на вопросы и разбирает практические работы.</p></div></article>
+</div>
+<div class="record-bar reveal"><span class="round-icon">▶</span><div><h3>Не успеваете на прямой эфир?</h3><p>Все вебинары записываются. Запись доступна на SkillSpace и в закрытой группе курса. Оставьте вопрос заранее - Виктор разберёт его на эфире, чтобы вы услышали ответ в записи.</p></div></div>
+</div></section>
+<!-- 07 -->
+<section id="program" class="section paper"><div class="wrap"><div class="section-head reveal"><div><div class="eyebrow">Программа обучения · 6 учебных недель</div><h2>От понимания стопы<br>до <em>собственной практики</em></h2></div><p>6 шагов и 6 живых встреч с Виктором. В группе вы выполните 3 практические работы, индивидуально — 10+.</p></div>
+<div class="program-list reveal"><details open><summary><span class="step-num">Шаг 0</span><strong>Поймём биомеханику стопы и её связь с телом</strong><span class="plus" aria-hidden="true">+</span></summary><div class="module-content"><div class="module-meta"><b>Формат:</b> Уроки на платформе. <b>Эфир с Виктором:</b> живая встреча в конце учебной недели.</div><div class="module-grid"><div><h4>Темы уроков:</h4><ul><li>Функциональная анатомия стопы: что необходимо понимать для изготовления стелек.</li><li>Взаимосвязь стопы, положения тела и движения.</li><li>Как учитывать особенности клиента при выборе решения.</li><li>Возможности и ограничения бескаркасных стелек.</li><li>Как оценить стопу на плантоскопе и в каких случаях направить клиента к врачу.</li></ul></div><div><h4>Материалы</h4><p>Наглядные схемы и памятка по ключевым понятиям.</p><p class="module-result"><b>Результат:</b> Вы понимаете логику работы со стопой и можете связать наблюдения с дальнейшим выбором решения.</p></div></div></div></details><details open=""><summary><span class="step-num">Шаг 1</span><strong>Подготовим рабочее место и изготовим первую пару</strong><span class="plus" aria-hidden="true">+</span></summary><div class="module-content"><div class="module-meta"><b>Формат:</b> Записанные уроки и демонстрации. <b>Эфир с Виктором:</b> живая встреча в конце учебной недели.</div><div class="module-grid"><div><h4>Темы уроков:</h4><ul><li>Инструменты, оборудование и материалы для начала работы.</li><li>Поставщики и подбор заготовок.</li><li>Фото и видео: какие ракурсы нужны для разбора случая.</li><li>Последовательность осмотра и фиксация исходных данных.</li><li>Ситуации, в которых необходима консультация другого специалиста.</li><li>Разметка заготовки, установка валика, формовка и примерка первой пары на себе.</li></ul></div><div><h4>Практика</h4><p>Подготовите рабочее место, соберёте исходные данные по модели и оформите описание случая.</p><h4>Материалы</h4><p>Список закупок, база поставщиков, памятка по фото и шаблон описания случая.</p><p class="module-result"><b>Результат:</b> Вы подготовите рабочее место, проведёте осмотр и изготовите первую пару для себя.</p></div></div></div></details><details><summary><span class="step-num">Шаг 2</span><strong>Проверим посадку стелек и разберём ошибки формовки</strong><span class="plus" aria-hidden="true">+</span></summary><div class="module-content"><div class="module-meta"><b>Формат:</b> Записанные практические уроки + самостоятельное изготовление. <b>Эфир с Виктором:</b> живая встреча в конце учебной недели.</div><div class="module-grid"><div><h4>Темы уроков:</h4><ul><li>Подбор размера и подготовка заготовки.</li><li>Разметка и установка метатарзального валика.</li><li>Формовка: последовательность и нюансы технологии.</li><li>Проверка готовой пары и посадки в обуви.</li><li>Типичные ошибки изготовления.</li><li>Формовка с использованием вакуумной подушки (новый урок 3.0).</li></ul></div><div><h4>Практика</h4><p>Практика №1. Покажете готовую пару в обуви и оформите работу по шаблону. Личная проверка Виктора.</p><h4>Материалы</h4><p>Пошаговый чек-лист изготовления, памятка по проверке готовой пары и шаблон сдачи работы.</p><p class="module-result"><b>Результат:</b> Вы пройдёте весь процесс изготовления на собственной работе и сможете проверить выполнение основных этапов.</p></div></div></div></details><details><summary><span class="step-num">Шаг 3</span><strong>Освоим разгрузки, корректировки и более сложные случаи</strong><span class="plus" aria-hidden="true">+</span></summary><div class="module-content"><div class="module-meta"><b>Формат:</b> Практические уроки + новые клинические разборы. <b>Эфир с Виктором:</b> живая встреча в конце учебной недели.</div><div class="module-grid"><div><h4>Темы уроков:</h4><ul><li>Выбор, расположение и сочетание корректирующих элементов.</li><li>Работа с валиками, клиньями и разгрузками.</li><li>Ситуации, в которых базовой формовки недостаточно.</li><li>Выбор и усиление заготовки с учётом нагрузки, в том числе для клиентов весом более 100 кг.</li><li>Ошибки первоначального решения и последующие корректировки.</li><li>Границы самостоятельной работы в сложных случаях.</li></ul></div><div><h4>Практика</h4><p>Практика №2. Выполните работу с разгрузкой или корректирующим элементом и объясните свой выбор. Личная проверка Виктора.</p><h4>Материалы</h4><p>Схема выбора элементов, примеры разобранных случаев и чек-лист типичных ошибок.</p><p class="module-result"><b>Результат:</b> Вы понимаете, для чего используете каждый элемент, и отрабатываете решения на конкретных случаях.</p></div></div></div></details><details><summary><span class="step-num">Шаг 4</span><strong>Разберём упражнения как дополнение к работе со стельками</strong><span class="plus" aria-hidden="true">+</span></summary><div class="module-content"><div class="module-meta"><b>Формат:</b> Практический эфир с демонстрацией упражнений + запись на платформе. <b>Эфир с Виктором:</b> живая встреча в конце учебной недели.</div><div class="module-grid"><div><h4>Темы уроков:</h4><ul><li>Какие задачи могут решать упражнения в работе со стопой.</li><li>Как учитывать особенности и возможности клиента.</li><li>Техника выполнения и распространённые ошибки.</li><li>Как объяснять упражнения и отслеживать их выполнение.</li><li>Когда требуется дополнительная консультация специалиста.</li></ul></div><div><h4>Практика</h4><p>Отработаете выполнение и объяснение упражнений. Для итогового случая определите, нужны ли они и с какой задачей справляются.</p><h4>Материалы</h4><p>Видеодемонстрации, памятки по выполнению и шаблон рекомендаций клиенту.</p><p class="module-result"><b>Результат:</b> Вы понимаете место упражнений в сопровождении и можете объяснять их выполнение в пределах своей профессиональной подготовки.</p></div></div></div></details><details><summary><span class="step-num">Шаг 5</span><strong>Выстроим сопровождение клиента и подготовим услугу к внедрению</strong><span class="plus" aria-hidden="true">+</span></summary><div class="module-content"><div class="module-meta"><b>Формат:</b> Уроки на платформе. <b>Эфир с Виктором:</b> живая встреча в конце учебной недели.</div><div class="module-grid"><div><h4>Темы уроков:</h4><ul><li>Что объяснить клиенту при выдаче стелек.</li><li>Адаптация, обратная связь и контрольный визит.</li><li>Как разбирать жалобы и определять необходимость корректировки.</li><li>Расчёт себестоимости, цены и заработка с одной пары.</li><li>Как представить новую услугу своим нынешним клиентам и предложить запись.</li></ul></div><div><h4>Практика</h4><p>Практика №3. Оформите случай с планом сопровождения. Подготовите расчёт экономики и описание своей услуги. Личная проверка Виктора.</p><h4>Материалы</h4><p>Памятка клиенту, карта контрольного визита, таблица расчёта экономики и шаблон предложения услуги.</p><p class="module-result"><b>Результат:</b> У вас есть порядок работы после выдачи стелек и конкретный план внедрения услуги в свою практику.</p></div></div></div></details></div>
+
+<div class="showmore"><button type="button" class="btn dark-btn" id="expand-program">Раскрыть всю программу ↓</button></div>
+</div></section>
+<!-- 08 -->
+<section id="clinical" class="section dark"><div class="wrap">
+ <div class="section-head reveal"><div><div class="eyebrow bright">Сложные случаи из программы</div><h2>Как подобрать элементы стельки <em>под задачу клиента?</em></h2></div><p>В обоих примерах у клиентки разная длина ног. Посмотрите, что меняется в конструкции стельки, когда к этому добавляется натоптыш или вальгус стоп.</p></div>
+ <div class="clinical-shell reveal">
+  <div class="clinical-copy"><p style="margin-bottom:14px;color:#dcf598">Выберите случай, чтобы увидеть схему ↓</p><div class="tabs" role="group" aria-label="Выбрать клинический случай"><button data-case="a" aria-pressed="true" aria-controls="case-a">Натоптыш</button><button data-case="b" aria-pressed="false" aria-controls="case-b">Вальгус стоп</button></div>
+   <article id="case-a"><h3>Как разгрузить область натоптыша?</h3><p>У клиентки разная длина ног и натоптыш под головкой пятой плюсневой кости.</p><p>На схеме видно, где располагается подпяточник и как создаётся локальная разгрузка в области натоптыша.</p><div class="clinical-legend"><span><i class="legend-dot orange"></i> Локальная перегрузка</span><span><i class="legend-dot green"></i> Разгрузка и подпяточник</span></div></article>
+   <article id="case-b" hidden><h3>Как сочетать несколько элементов?</h3><p>У клиентки разная длина ног и вальгус стоп. Её беспокоят боль и быстрая утомляемость стоп.</p><p>На схеме показано, как сочетаются подпяточник и антивальгусные коски.</p><div class="clinical-legend"><span><i class="legend-dot blue"></i> Антивальгусные коски</span><span><i class="legend-dot green"></i> Подпяточник</span></div></article>
+  </div>
+  <div class="case-art" data-active="a"><div class="board-head"><span>Условная схема · вид снизу</span><button class="replay" type="button">↻ Повторить</button></div><svg class="case-map" viewbox="0 0 620 372" role="img" aria-label="Схема двух зеркальных стоп и корректирующих элементов">
+ <defs>
+  <lineargradient id="lift-surface" x2="0.3" y2="1"><stop stop-color="#f0ff95"></stop><stop offset="1" stop-color="#abdc38"></stop></lineargradient>
+  <marker id="spot-arrow" markerwidth="7" markerheight="7" refx="5" refy="3" orient="auto"><path d="M0 0 6 3 0 6" fill="none" stroke="#b04027" stroke-width="1.25"></path></marker>
+ </defs>
+ <g transform="translate(193 26) scale(-1 1)"><g fill="#a3d0b8" stroke="#3b7c72" stroke-width="1.5"><g transform="rotate(-13 28 38)"><ellipse cx="28" cy="38" rx="20" ry="26"></ellipse><ellipse cx="28" cy="38" rx="11.799999999999999" ry="16.12" fill="#79bd93"></ellipse></g><g transform="rotate(5 65 23)"><ellipse cx="65" cy="23" rx="12.5" ry="17"></ellipse><ellipse cx="65" cy="23" rx="7.375" ry="10.54" fill="#79bd93"></ellipse></g><g transform="rotate(12 92 28)"><ellipse cx="92" cy="28" rx="11" ry="15"></ellipse><ellipse cx="92" cy="28" rx="6.489999999999999" ry="9.3" fill="#79bd93"></ellipse></g><g transform="rotate(16 115 41)"><ellipse cx="115" cy="41" rx="9.7" ry="13"></ellipse><ellipse cx="115" cy="41" rx="5.722999999999999" ry="8.06" fill="#79bd93"></ellipse></g><g transform="rotate(25 134 60)"><ellipse cx="134" cy="60" rx="8.5" ry="11"></ellipse><ellipse cx="134" cy="60" rx="5.015" ry="6.82" fill="#79bd93"></ellipse></g><path d="M52 72C77 57 118 65 134 89C147 109 137 129 139 156C140 184 154 203 149 231C145 256 126 271 104 267C86 264 76 251 78 232C80 204 101 186 88 163C77 144 47 145 33 126C18 106 26 86 52 72Z"></path><path fill="#59a993" d="M37 99C42 69 102 66 124 90C136 106 128 119 130 153Q132 189 138 201C119 190 109 177 102 159C90 128 33 140 37 99Z"></path><ellipse cx="113" cy="230" rx="26" ry="31" fill="#63af93"></ellipse><ellipse cx="82" cy="102" rx="34" ry="23" transform="rotate(4 82 102)" fill="#b1d966"></ellipse><g class="pulse-toes" fill="#e1fa76"><ellipse cx="75" cy="100" rx="20" ry="15"></ellipse><ellipse cx="28" cy="39" rx="8" ry="12"></ellipse></g><ellipse class="pulse-heel" cx="113" cy="234" rx="17" ry="22" fill="#d0ed6e"></ellipse></g></g><g transform="translate(201 26)"><g fill="#a3d0b8" stroke="#3b7c72" stroke-width="1.5"><g transform="rotate(-13 28 38)"><ellipse cx="28" cy="38" rx="20" ry="26"></ellipse><ellipse cx="28" cy="38" rx="11.799999999999999" ry="16.12" fill="#79bd93"></ellipse></g><g transform="rotate(5 65 23)"><ellipse cx="65" cy="23" rx="12.5" ry="17"></ellipse><ellipse cx="65" cy="23" rx="7.375" ry="10.54" fill="#79bd93"></ellipse></g><g transform="rotate(12 92 28)"><ellipse cx="92" cy="28" rx="11" ry="15"></ellipse><ellipse cx="92" cy="28" rx="6.489999999999999" ry="9.3" fill="#79bd93"></ellipse></g><g transform="rotate(16 115 41)"><ellipse cx="115" cy="41" rx="9.7" ry="13"></ellipse><ellipse cx="115" cy="41" rx="5.722999999999999" ry="8.06" fill="#79bd93"></ellipse></g><g transform="rotate(25 134 60)"><ellipse cx="134" cy="60" rx="8.5" ry="11"></ellipse><ellipse cx="134" cy="60" rx="5.015" ry="6.82" fill="#79bd93"></ellipse></g><path d="M52 72C77 57 118 65 134 89C147 109 137 129 139 156C140 184 154 203 149 231C145 256 126 271 104 267C86 264 76 251 78 232C80 204 101 186 88 163C77 144 47 145 33 126C18 106 26 86 52 72Z"></path><path fill="#59a993" d="M37 99C42 69 102 66 124 90C136 106 128 119 130 153Q132 189 138 201C119 190 109 177 102 159C90 128 33 140 37 99Z"></path><ellipse cx="113" cy="230" rx="26" ry="31" fill="#63af93"></ellipse><ellipse cx="82" cy="102" rx="34" ry="23" transform="rotate(4 82 102)" fill="#b1d966"></ellipse><g class="pulse-toes" fill="#e1fa76"><ellipse cx="75" cy="100" rx="20" ry="15"></ellipse><ellipse cx="28" cy="39" rx="8" ry="12"></ellipse></g><ellipse class="pulse-heel" cx="113" cy="234" rx="17" ry="22" fill="#d0ed6e"></ellipse></g></g>
+ <path stroke="#3a6e64" stroke-width="1.6" fill="none" stroke-dasharray="4 5" d="M35 307h130M217 307h130"></path>
+ <g font-size="24" font-weight="760" fill="#123d3a" text-anchor="middle">
+  <text x="100" y="338">Нога короче</text><text x="282" y="338">Нога длиннее</text>
+ </g>
+ <g class="for-a">
+  <circle cx="325" cy="132" r="11" fill="#ee7d51" stroke="white" stroke-width="3"></circle>
+  <circle class="spot-signal" cx="325" cy="132" r="17" stroke="#df6945" fill="none" stroke-width="3"></circle>
+  <path d="M421 52H387Q375 52 369 61L336 105" stroke="#b04027" fill="none" stroke-width="2.6" marker-end="url(#spot-arrow)"></path>
+  <text x="435" y="60" font-size="25" font-weight="790" fill="#a63b24">Натоптыш</text>
+  <path d="M359 138H393L424 160" fill="none" stroke="#377c6d" stroke-width="2.2" stroke-dasharray="6 4"></path>
+  <g transform="translate(325 132)"><g class="piece fly-ring"><path d="M-27 4C-27-29 24-37 28-4C30 16 15 26-4 26Q-26 25-27 4ZM-13 1C-13 17 13 16 13 0C11-17-12-15-13 1Z" fill-rule="evenodd" fill="#257569" stroke="#174c45" stroke-width="2.5"></path><path d="M-21-3C-18-18 4-24 15-15" stroke="#91dac5" stroke-width="3" fill="none" stroke-linecap="round"></path></g></g>
+  <g fill="#115446" font-size="24" font-weight="800"><text x="435" y="152">Локальная</text><text x="435" y="181">разгрузка</text></g>
+ </g>
+ <g class="for-b">
+  <g transform="translate(104 231) scale(-1 1)"><g class="piece fly-left"><path d="M-8-47Q-9-53-5-49L15 10Q18 33 9 44L-15 33Z" stroke="#092e3d" stroke-width="3" fill="#144c5b"></path><path d="M-9-48L9 20L5 39L-15 30Z" fill="#258088"></path><path d="M-8-32L-11 26" stroke="#8ad4c9" stroke-width="2.8" stroke-linecap="round"></path></g></g>
+  <g transform="translate(290 231)"><g class="piece fly-right"><path d="M-8-47Q-9-53-5-49L15 10Q18 33 9 44L-15 33Z" stroke="#092e3d" stroke-width="3" fill="#144c5b"></path><path d="M-9-48L9 20L5 39L-15 30Z" fill="#258088"></path><path d="M-8-32L-11 26" stroke="#8ad4c9" stroke-width="2.8" stroke-linecap="round"></path></g></g>
+  <path d="M109 208L185 164H389L414 119M290 208L357 164" fill="none" stroke="#15515c" stroke-width="2.2" stroke-dasharray="6 4"></path>
+  <g font-size="23" font-weight="800" fill="#153e48"><text x="405" y="76">Антивальгусные</text><text x="405" y="105">коски</text></g>
+ </g>
+ <path d="M117 268L149 288H374L409 258" fill="none" stroke="#57732b" stroke-width="2.4" stroke-dasharray="6 4"></path>
+ <g transform="translate(80 261)"><g class="piece fly-heel"><path d="M-32-14Q-31-23-23-23L21-23Q31-21 31-14L31 2C29 47-32 48-32 2Z" fill="#598321" stroke="#385721" stroke-width="2.6"></path>
+<path d="M-32-17Q-30-27-23-27H21Q31-26 31-17V-4C30 39-30 39-32-4Z" fill="url(#lift-surface)" stroke="#39591f" stroke-width="2.5"></path><path d="M-24-16Q-24-20-18-20H17" fill="none" stroke="#fff9" stroke-width="4" stroke-linecap="round"></path></g></g>
+ <text x="417" y="265" font-size="24" font-weight="800" fill="#425d1c">Подпяточник</text>
+ </svg>
+ <div class="board-foot">Положение элементов показано условно. Решение подбирается для конкретного случая.</div></div>
+ </div>
+ <div class="more-cases reveal"><b>Что ещё разберём на курсе</b><div><span>Пяточная боль</span><span>Разная длина ног</span><span>Варусная установка стоп</span><span>Hallux valgus</span><span>Особенности детской стопы</span><span>Сочетание нескольких нарушений</span></div></div>
+</div></section>
+<!-- 09 -->
+<section id="equipment" class="section white"><div class="wrap"><div class="section-head reveal"><div><div class="eyebrow">Рабочее место</div><h2>Что вам понадобится<br>для изготовления стелек?</h2></div><p>Для изготовления индивидуальных бескаркасных стелек не требуется дорогостоящее оборудование. Расширяйте оснащение кабинета по мере роста практики.</p></div>
+<div class="equipment-layout reveal" data-mode="basic">
+ <div class="equipment-illustration"><div class="tabs light" role="group" aria-label="Оснащение рабочего места"><button data-setup="basic" aria-pressed="true" aria-controls="basic-cost">Базовый набор</button><button data-setup="pro" aria-pressed="false" aria-controls="pro-cost">Профессиональный набор</button></div><svg viewbox="0 0 800 548" class="studio" role="img" aria-label="Рабочее место: плантоскоп, фен, нож и линейка">
+<defs>
+ <lineargradient id="wall" x2="1" y2="1"><stop offset="0" stop-color="#f6f7e9"></stop><stop offset="0.5" stop-color="#d5e6db"></stop><stop offset="1" stop-color="#a7c7bc"></stop></lineargradient><lineargradient id="floor" x2="0.15" y2="1"><stop offset="0" stop-color="#d2cdba"></stop><stop offset="1" stop-color="#f4efdd"></stop></lineargradient><lineargradient id="base" x2="0.15" y2="1"><stop offset="0" stop-color="#71998f"></stop><stop offset="1" stop-color="#143f40"></stop></lineargradient><lineargradient id="ivory" x2="0.15" y2="1"><stop offset="0" stop-color="#ffffff"></stop><stop offset="0.5" stop-color="#e4ede8"></stop><stop offset="1" stop-color="#b5c7c3"></stop></lineargradient><lineargradient id="chrome" x2="1" y2="0"><stop offset="0" stop-color="#425d59"></stop><stop offset="0.25" stop-color="#afc7c1"></stop><stop offset="0.5" stop-color="#f3fcf4"></stop><stop offset="0.75" stop-color="#819791"></stop><stop offset="1" stop-color="#465956"></stop></lineargradient><lineargradient id="cork" x2="0.15" y2="1"><stop offset="0" stop-color="#ffebce"></stop><stop offset="1" stop-color="#d7a985"></stop></lineargradient><lineargradient id="wood" x2="0.15" y2="1"><stop offset="0" stop-color="#eee1c8"></stop><stop offset="1" stop-color="#fff5df"></stop></lineargradient><lineargradient id="glass" x2="1" y2="1"><stop offset="0" stop-color="#9bf1e2"></stop><stop offset="0.3333333333333333" stop-color="#d8fbec"></stop><stop offset="0.6666666666666666" stop-color="#8ecfcb"></stop><stop offset="1" stop-color="#ceece4"></stop></lineargradient>
+ <filter id="room-blur" x="-30%" y="-70%" width="165%" height="260%"><fegaussianblur stddeviation="7"></fegaussianblur></filter>
+</defs>
+<rect x="0" y="0" width="800" height="548" rx="0" fill="url(#wall)"></rect><rect x="0" y="420" width="800" height="128" rx="0" fill="url(#floor)"></rect><rect x="0" y="407" width="800" height="18" rx="0" fill="#fbf8e9"></rect>
+<path d="M0 0H120L545 415H360Z M155 0H210L635 415H570Z" fill="#fffdf3" opacity=".34"></path>
+<g transform="translate(213 27)"><rect x="0" y="0" width="118" height="149" rx="4" fill="#bd986f"></rect><rect x="6" y="6" width="106" height="137" rx="0" fill="#fffff8"></rect><rect x="18" y="18" width="82" height="114" rx="0" fill="#d3e2cf"></rect>
+ <g transform="translate(30 28) scale(.34)"><g fill="#a3d0b8" stroke="#3b7c72" stroke-width="1.5"><g transform="rotate(-13 28 38)"><ellipse cx="28" cy="38" rx="20" ry="26"></ellipse><ellipse cx="28" cy="38" rx="11.799999999999999" ry="16.12" fill="#79bd93"></ellipse></g><g transform="rotate(5 65 23)"><ellipse cx="65" cy="23" rx="12.5" ry="17"></ellipse><ellipse cx="65" cy="23" rx="7.375" ry="10.54" fill="#79bd93"></ellipse></g><g transform="rotate(12 92 28)"><ellipse cx="92" cy="28" rx="11" ry="15"></ellipse><ellipse cx="92" cy="28" rx="6.489999999999999" ry="9.3" fill="#79bd93"></ellipse></g><g transform="rotate(16 115 41)"><ellipse cx="115" cy="41" rx="9.7" ry="13"></ellipse><ellipse cx="115" cy="41" rx="5.722999999999999" ry="8.06" fill="#79bd93"></ellipse></g><g transform="rotate(25 134 60)"><ellipse cx="134" cy="60" rx="8.5" ry="11"></ellipse><ellipse cx="134" cy="60" rx="5.015" ry="6.82" fill="#79bd93"></ellipse></g><path d="M52 72C77 57 118 65 134 89C147 109 137 129 139 156C140 184 154 203 149 231C145 256 126 271 104 267C86 264 76 251 78 232C80 204 101 186 88 163C77 144 47 145 33 126C18 106 26 86 52 72Z"></path><path fill="#59a993" d="M37 99C42 69 102 66 124 90C136 106 128 119 130 153Q132 189 138 201C119 190 109 177 102 159C90 128 33 140 37 99Z"></path><ellipse cx="113" cy="230" rx="26" ry="31" fill="#63af93"></ellipse><ellipse cx="82" cy="102" rx="34" ry="23" transform="rotate(4 82 102)" fill="#b1d966"></ellipse><g class="pulse-toes" fill="#e1fa76"><ellipse cx="75" cy="100" rx="20" ry="15"></ellipse><ellipse cx="28" cy="39" rx="8" ry="12"></ellipse></g><ellipse class="pulse-heel" cx="113" cy="234" rx="17" ry="22" fill="#d0ed6e"></ellipse></g></g></g>
+<g transform="translate(455 82)">
+ <path d="M0 8H303L309 30H23Z" fill="#1e5047" opacity=".18" filter="url(#room-blur)"></path>
+ <path d="M0 0L15-9H284L301 0Z" fill="#fff6e3"></path><rect x="0" y="0" width="301" height="9" rx="4" fill="#eee7d6"></rect>
+ <path d="M17 0V-55H37V0H39V-46H58V0H60V-52H74V0" fill="#30625e"></path><path d="M29-47V-14M49-38V-16M66-45V-10" stroke="#a8b8a7" stroke-width="3"></path>
+ <rect x="86" y="-51" width="14" height="53" transform="rotate(-16 92 0)" fill="#eff3b6"></rect>
+ <rect x="125" y="-33" width="45" height="33" rx="4" fill="url(#ivory)"></rect><rect x="135" y="-23" width="24" height="7" rx="4" fill="#86aa97"></rect><rect x="172" y="-33" width="45" height="33" rx="4" fill="url(#ivory)"></rect><rect x="182" y="-23" width="24" height="7" rx="4" fill="#86aa97"></rect><rect x="219" y="-33" width="45" height="33" rx="4" fill="url(#ivory)"></rect><rect x="229" y="-23" width="24" height="7" rx="4" fill="#86aa97"></rect>
+</g>
+<path d="M55 446 160 427H672L788 492 226 515Z" fill="#315445" opacity=".26" filter="url(#room-blur)"></path>
+<path d="M121 271H137V450H121Z M648 270H664V450H648Z" fill="#4a6560"></path><rect x="90" y="321" width="604" height="31" rx="4" fill="url(#base)"></rect>
+<rect x="78" y="321" width="22" height="171" rx="4" fill="url(#chrome)"></rect><rect x="668" y="321" width="22" height="171" rx="4" fill="url(#chrome)"></rect>
+<path d="M78 481h22v12H78zM668 481h22v12h-22z" fill="#0f3030"></path>
+<g transform="translate(105 330)"><rect x="0" y="0" width="138" height="129" rx="4" fill="#9bb9af"></rect>
+ <rect x="0" y="5" width="134" height="39" rx="4" fill="url(#ivory)"></rect><rect x="47" y="11" width="39" height="5" rx="4" fill="#67817b"></rect><rect x="0" y="46" width="134" height="39" rx="4" fill="url(#ivory)"></rect><rect x="47" y="52" width="39" height="5" rx="4" fill="#67817b"></rect><rect x="0" y="87" width="134" height="39" rx="4" fill="url(#ivory)"></rect><rect x="47" y="93" width="39" height="5" rx="4" fill="#67817b"></rect></g>
+<path d="M96 241H676L745 312V328Q745 334 738 334H36Q29 334 29 328V312Z" fill="#a98768"></path>
+<path d="M96 239H676L745 311Q745 316 735 317H39Q29 316 29 311Z" fill="url(#wood)"></path>
+<path d="M34 318H740" stroke="#f9d5a5" stroke-width="4"></path>
+<g transform="translate(143 245)">
+ <path d="M-19-3C-49-33-46-76-43-93Q-13-72-9-24Q-10-87 12-106Q24-71 7-29Q23-74 55-72Q43-32 19-16" fill="url(#base)"></path>
+ <path d="M-21-26Q-71-41-64-72Q-37-64-21-26M3-9Q13-55 36-49Q24-17 3-9" fill="#7fae6b"></path>
+ <path d="M-28-39H26L19 4Q0 11-21 4Z" fill="url(#ivory)"></path><rect x="-29" y="-41" width="57" height="9" rx="4" fill="#f3f5e9"></rect></g>
+<g transform="translate(383 257)"><path d="M-40 34L-13-4 60-10 89 32Z" fill="#303f34" filter="url(#room-blur)" opacity=".17"></path><g transform="translate(-5 26) rotate(-17) scale(.96 .81)"><path d="M1 3C-22 0-40 7-41 19Q-43 27-25 31L3 36Q21 39 48 32C61 29 61 19 51 18L22 15Z" fill="#276e67"></path>
+<path d="M2-1C-22-5-40 3-41 15Q-43 23-25 27L3 32Q21 35 48 28C61 25 61 15 51 14L22 11Z" fill="url(#cork)"></path></g><g transform="translate(-4 2) rotate(-17) scale(.96 .81)"><path d="M1 3C-22 0-40 7-41 19Q-43 27-25 31L3 36Q21 39 48 32C61 29 61 19 51 18L22 15Z" fill="#276e67"></path>
+<path d="M2-1C-22-5-40 3-41 15Q-43 23-25 27L3 32Q21 35 48 28C61 25 61 15 51 14L22 11Z" fill="url(#cork)"></path></g><ellipse cx="70" cy="26" rx="14" ry="10" fill="#86a63a"></ellipse><ellipse cx="70" cy="23" rx="14" ry="10" fill="#cae66d"></ellipse></g>
+<g transform="translate(218 245)">
+ <path d="M0 17H104L90 28H-14Z" fill="#eeecdb" stroke="#586b61" stroke-width="1.5"></path>
+ <path d="M0 18l-3 6" stroke="#395351" stroke-width="1.3"></path><path d="M5.2 18l-3 3" stroke="#395351" stroke-width="1.3"></path><path d="M10.4 18l-3 3" stroke="#395351" stroke-width="1.3"></path><path d="M15.600000000000001 18l-3 3" stroke="#395351" stroke-width="1.3"></path><path d="M20.8 18l-3 6" stroke="#395351" stroke-width="1.3"></path><path d="M26 18l-3 3" stroke="#395351" stroke-width="1.3"></path><path d="M31.200000000000003 18l-3 3" stroke="#395351" stroke-width="1.3"></path><path d="M36.4 18l-3 3" stroke="#395351" stroke-width="1.3"></path><path d="M41.6 18l-3 6" stroke="#395351" stroke-width="1.3"></path><path d="M46.800000000000004 18l-3 3" stroke="#395351" stroke-width="1.3"></path><path d="M52 18l-3 3" stroke="#395351" stroke-width="1.3"></path><path d="M57.2 18l-3 3" stroke="#395351" stroke-width="1.3"></path><path d="M62.400000000000006 18l-3 6" stroke="#395351" stroke-width="1.3"></path><path d="M67.60000000000001 18l-3 3" stroke="#395351" stroke-width="1.3"></path><path d="M72.8 18l-3 3" stroke="#395351" stroke-width="1.3"></path><path d="M78 18l-3 3" stroke="#395351" stroke-width="1.3"></path><path d="M83.2 18l-3 6" stroke="#395351" stroke-width="1.3"></path><path d="M88.4 18l-3 3" stroke="#395351" stroke-width="1.3"></path><path d="M93.60000000000001 18l-3 3" stroke="#395351" stroke-width="1.3"></path>
+ <path d="M8 5H98L111 8 98 11H8Z" fill="#1e6357"></path><path d="M98 5L111 8 98 11Z" fill="#cb9768"></path></g>
+<g transform="translate(208 297) rotate(-8)">
+ <path d="M71 0H132L122 9H71Z" fill="#b0bcb2"></path>
+ <rect x="0" y="0" width="97" height="13" rx="4" fill="#457267"></rect><rect x="0" y="-2" width="97" height="10" rx="4" fill="#cdec61"></rect><rect x="28" y="0" width="46" height="5" rx="4" fill="#1b4743"></rect><rect x="51" y="-3" width="13" height="10" rx="4" fill="#51786b"></rect></g>
+<g transform="translate(89 257)">
+ <path d="M35 41Q-5 40-28 68Q-47 129 1 159" stroke="#234743" fill="none" stroke-width="4"></path>
+ <ellipse cx="20" cy="37" rx="71" ry="14" fill="#103123" opacity=".23" filter="url(#room-blur)"></ellipse>
+ <path d="M26 3L40 2L58 34Q58 47 45 45H35L17 13Z M0-29H34L93-18V5L35 11H0Q-25-10 0-29Z" fill="url(#base)"></path>
+ <ellipse cy="-9" rx="14" ry="20" fill="#143d3b" stroke="#789d8a" stroke-width="3"></ellipse><ellipse cx="93" cy="-6.5" rx="6" ry="12" fill="#092928"></ellipse><path d="M67-20L67 7" stroke="#cdea70" stroke-width="6"></path><path d="M6-23H30" stroke="#ffffff77" stroke-width="3"></path></g>
+<g transform="translate(321 408)">
+ <ellipse cy="97" rx="112" ry="15" opacity=".22" fill="#15332e" filter="url(#room-blur)"></ellipse>
+ <path d="M-78 93L0 72 77 93M0 66V106" fill="none" stroke="#284640" stroke-width="9"></path>
+ <rect x="-10" y="16" width="20" height="62" rx="4" fill="url(#chrome)"></rect>
+ <g fill="#203936"><circle cx="-78" cy="96" r="10"></circle><circle cx="77" cy="96" r="10"></circle><circle cy="103" r="10"></circle></g>
+ <rect x="-78" y="-2" width="156" height="37" rx="17" fill="#193e3b"></rect><ellipse rx="77" ry="20" fill="url(#base)"></ellipse></g>
+<g class="basic-pins"></g>
+<g class="room-pro warmer">
+ <g transform="translate(478,0)">
+ <path d="M0 245V150Q0 130 19 130H24" stroke="url(#chrome)" stroke-width="19" fill="none"></path>
+ <path d="M0 241V152Q0 130 19 130H24" stroke="#315756" stroke-opacity=".52" stroke-width="19" stroke-dasharray="2.1 3.3" fill="none"></path>
+ <rect x="13" y="115" width="47" height="31" rx="8" fill="url(#ivory)"></rect><rect x="21" y="115" width="9" height="31" rx="0" fill="#5f847a"></rect><ellipse cx="57" cy="130.5" rx="6" ry="14.8" fill="#2f4d45"></ellipse><ellipse cx="56" cy="130" rx="4" ry="10" fill="#0b2427"></ellipse>
+</g><g transform="translate(554,0)">
+ <path d="M0 245V150Q0 130 19 130H24" stroke="url(#chrome)" stroke-width="19" fill="none"></path>
+ <path d="M0 241V152Q0 130 19 130H24" stroke="#315756" stroke-opacity=".52" stroke-width="19" stroke-dasharray="2.1 3.3" fill="none"></path>
+ <rect x="13" y="115" width="47" height="31" rx="8" fill="url(#ivory)"></rect><rect x="21" y="115" width="9" height="31" rx="0" fill="#5f847a"></rect><ellipse cx="57" cy="130.5" rx="6" ry="14.8" fill="#2f4d45"></ellipse><ellipse cx="56" cy="130" rx="4" ry="10" fill="#0b2427"></ellipse>
+</g>
+ <path d="M457 230 472 208H586L604 230Z" fill="#f3f5ef"></path>
+ <rect x="457" y="229" width="147" height="48" rx="7" fill="#6d8781"></rect><rect x="457" y="226" width="147" height="46" rx="6" fill="url(#ivory)"></rect><rect x="465" y="233" width="130" height="29" rx="6" fill="#204b49"></rect><rect x="478" y="241" width="42" height="12" rx="4" fill="#85cb99"></rect>
+ <path d="M485 247H509" stroke="#c7fcaf" stroke-width="3"></path><circle cx="548" cy="247" r="10" fill="url(#chrome)"></circle><circle cx="579" cy="247" r="6" fill="#d2ed68"></circle>
+ </g>
+<g class="room-pro grinder">
+ <ellipse cx="663" cy="290" rx="81" ry="9" filter="url(#room-blur)" fill="#20392c" opacity=".3"></ellipse>
+ <rect x="609" y="269" width="110" height="26" rx="7" fill="#1e4541"></rect><rect x="653" y="275" width="24" height="13" rx="4" fill="#d8ed5c"></rect>
+ <g transform="rotate(-17 641 228)">
+ <rect x="591" y="207" width="132" height="51" rx="4" fill="#527674"></rect><rect x="600" y="203" width="119" height="51" rx="12" fill="url(#base)"></rect>
+ <rect x="653" y="218" width="2.6" height="16" rx="4" fill="#0c3433"></rect><rect x="658" y="218" width="2.6" height="16" rx="4" fill="#0c3433"></rect><rect x="663" y="218" width="2.6" height="16" rx="4" fill="#0c3433"></rect><rect x="668" y="218" width="2.6" height="16" rx="4" fill="#0c3433"></rect><rect x="673" y="218" width="2.6" height="16" rx="4" fill="#0c3433"></rect><rect x="705" y="211" width="24" height="39" rx="4" fill="url(#chrome)"></rect>
+ <ellipse cx="725" cy="232" rx="20" ry="40" fill="#4a6257"></ellipse>
+ <ellipse cx="730" cy="232" rx="17" ry="39" fill="#967f63"></ellipse><ellipse cx="730" cy="232" rx="6" ry="14" fill="#d9e3da"></ellipse>
+ <path d="M716 188Q744 175 749 227L709 224Z" fill="#214846"></path>
+ </g>
+ <path d="M609 260Q594 263 606 204L632 152H661L650 218L655 269Z" fill="#18383a"></path>
+ <path d="M590 253L620 168Q626 148 643 155L617 256Q606 280 590 253Z" fill="#42625f"></path>
+ <path d="M592 240L618 161Q637 151 655 161L640 246Q618 236 592 240Z" fill="#9a7157"></path>
+ <path d="M618 163Q638 157 655 164M592 240Q622 230 638 246" fill="none" stroke="#d7a47c" stroke-width="4"></path><path d="M581 240H644V247H579Z" fill="url(#ivory)"></path>
+ </g>
+<g class="room-pro scope">
+ <ellipse cx="579" cy="493" rx="151" ry="17" fill="#2a4a41" opacity=".26" filter="url(#room-blur)"></ellipse>
+ <path d="M484 435H680L721 476V499H445V474Z" fill="url(#base)"></path>
+ <path d="M476 422H680L721 474H445Z" fill="url(#glass)" stroke="#4aa192" stroke-width="3"></path>
+ <path d="M484 388V435M677 388V436M457 429V478M710 429V478" stroke="#436b62" stroke-width="12"></path>
+ <path d="M483 387H678L715 433V475H448V433Z" fill="#90dbcc" opacity=".31"></path>
+ <path d="M479 375H680L723 417V431H444V417Z" fill="#3ba08e"></path>
+ <path d="M479 375H680L723 417H444Z" fill="url(#glass)" stroke="#2a675f" stroke-width="3"></path>
+ <path d="M451 425H715" stroke="#bcffcf" stroke-width="4"></path><path d="M490 476H687" stroke="#91dac2" stroke-width="4"></path>
+ <path d="M520 381H534L511 410H489ZM645 381H652L638 410H623Z" fill="white" opacity=".75"></path>
+ <circle cx="688" cy="489" r="4" fill="#dbff74"></circle>
+ </g><g class="room-pro engraver" transform="translate(390 315) rotate(-8)"><path d="M0 0H30" stroke="#708483" stroke-width="6"></path><rect width="15" height="14" y="-7" fill="#946449"></rect><rect x="28" y="-12" width="115" height="24" rx="11" fill="#234641"></rect><rect x="52" y="-11" width="64" height="22" rx="6" fill="#fc984f"></rect><path d="M68 0h24" stroke="white" stroke-width="4"></path></g><rect class="hit " data-item="0" x="442" y="365" width="286" height="141" rx="14" fill="transparent"></rect><rect class="hit " data-item="1" x="69" y="220" width="128" height="95" rx="14" fill="transparent"></rect><rect class="hit " data-item="2" x="201" y="281" width="140" height="30" rx="14" fill="transparent"></rect><rect class="hit " data-item="3" x="200" y="239" width="135" height="39" rx="14" fill="transparent"></rect><rect class="hit extra" data-item="4" x="386" y="284" width="149" height="47" rx="14" fill="transparent"></rect><rect class="hit extra" data-item="5" x="598" y="180" width="145" height="116" rx="14" fill="transparent"></rect><rect class="hit extra" data-item="6" x="463" y="114" width="130" height="165" rx="14" fill="transparent"></rect></svg><div class="equipment-key">Наведите курсор или нажмите на инструмент</div></div>
+ <div class="equipment-summary"><div id="basic-cost"><div class="eyebrow">Базовый набор</div><strong class="equipment-cost">от 18 990 ₽</strong><div class="tools"><button data-item="0">Плантоскоп</button><button data-item="1">Обычный фен для волос</button><button data-item="2">Нож с запасными лезвиями</button><button data-item="3">Линейка</button></div></div>
+ <div id="pro-cost" hidden><div class="eyebrow">Пример расширенного оснащения</div><strong class="equipment-cost">≈ 57 608 ₽</strong><div class="tools"><button data-item="0">Плантоскоп</button><button data-item="4">Гравер</button><button data-item="5">Шлифовальный станок</button><button data-item="6">Внутриобувной нагреватель</button></div></div>
+ <small>Ссылки на оборудование и контакты поставщиков вы получите после оплаты курса.</small></div></div>
+ 
+ 
+ <div class="kit reveal"><div class="kit-image"><img src="assets/image-15.webp" alt="Заготовки и корректирующие элементы индивидуальных стелек" loading="lazy"></div><div><div class="eyebrow">Включено в оба тарифа</div><h3>Материалы для практики</h3><p>Обучение проходит на заготовках стелек <b>КЕРО</b>. Стартовый комплект включает:</p><ul class="checklist"><li>Минимум 5 пар заготовок стелек разной плотности</li><li>Метатарзальные валики и коски</li><li>Разгрузочный листовой материал, материал для усиления и подпяточники</li><li>Платформу для стрейч-теста</li></ul><p class="kit-delivery"><b>Доставка СДЭК</b> до удобного ПВЗ включена в стоимость обучения.</p></div></div>
+</div></section>
+<!-- 10 -->
+<section id="marketing" class="section paper"><div class="wrap">
+ <div class="bonus-hero reveal"><div><div class="eyebrow bright">Бонусный модуль · в обоих тарифах</div><h2>Как увеличить свой доход <em>от новой услуги</em></h2><p>Навык изготовления стелек - основа. На бонусном модуле разберём, как рассказать о своей услуге, привлечь заинтересованных клиентов и довести обращение до записи.</p><p class="speaker"><b>Николай Колесников</b><span>Приглашённый специалист по маркетингу и продажам</span></p></div><img src="assets/image-21.webp" alt="Графическая иллюстрация бонусного модуля" loading="lazy"></div>
+ <div class="bonus-program reveal"><details><summary><div><span class="kicker">Урок 1 · Instagram и Reels</span><strong>Профиль и контент, которые привлекают клиентов</strong></div><span class="plus" aria-hidden="true">+</span></summary><div class="bonus-content"><p><b>Название урока в программе:</b> Как выйти на 100 000 просмотров в Reels и привлекать клиентов на стельки: упаковываем Instagram и создаём контент, который продаёт</p><ul><li>Как упаковать аккаунт под новую услугу.</li><li>Как рассказать о новой услуге и оформить профиль.</li><li>Какие форматы Reels привлекают внимание и помогают показывать вашу работу.</li><li>Как использовать реальные примеры и процессы в кабинете.</li></ul><b>Материалы и результат:</b> Профиль и план контента об услуге..</div></details><details><summary><div><span class="kicker">Урок 2 · Avito, Яндекс Карты и 2ГИС</span><strong>Дополнительные площадки для потока обращений</strong></div><span class="plus" aria-hidden="true">+</span></summary><div class="bonus-content"><p><b>Название урока в программе:</b> Как выйти на дополнительные 50 000 ₽ в месяц: привлекаем клиентов с Авито, Яндекс Карт и 2ГИС</p><ul><li>Готовим описание услуги для Авито: заголовок, фотографии, предложение и ответы на вопросы.</li><li>Показываем, как представить услугу среди других направлений своей работы.</li><li>Разбираем оформление карточки кабинета в Яндекс Картах и 2ГИС.</li><li>Просим реальных клиентов поделиться честным отзывом.</li><li>Используем площадки как дополнительные способы найти специалиста.</li></ul><b>Материалы и результат:</b> Шаблон описания услуги, список фотографий, чек-лист карточки кабинета и текст просьбы оставить отзыв..</div></details><details><summary><div><span class="kicker">Урок 3 · Коммуникация и продажи</span><strong>От обращения до записи: 5 приёмов</strong></div><span class="plus" aria-hidden="true">+</span></summary><div class="bonus-content"><p><b>Название урока в программе:</b> Как увеличить конверсию в запись в 2 раза: 5 приёмов, которые помогают превращать обращения в клиентов</p><ul><li>Отвечаем на вопросы «Сколько стоит?», «Как проходит изготовление?» и «Что входит в стоимость?».</li><li>Объясняем ценность услуги понятным языком.</li><li>Выясняем запрос клиента и предлагаем следующий шаг.</li><li>Разбираем ответы на «Дорого», «Я подумаю» и «У меня уже есть стельки».</li><li>Фиксируем источник обращения, запись и оплату.</li></ul></div></details></div>
+ <div class="calc reveal" id="calculator"><div class="calc-head"><div class="eyebrow">Калькулятор услуги</div><h2>Сколько может приносить изготовление стелек?</h2><p>Подставьте свою цену, количество пар и расходы на материалы. Посчитайте экономику услуги в вашем кабинете.</p></div>
+ <div class="calc-grid"><div class="calc-inputs">
+ <div class="calc-control"><div><label for="price">Цена одной пары</label><div class="input-value"><input id="price" type="text" inputmode="numeric" value="6500" aria-label="Цена одной пары, рублей"><span>₽</span></div></div><input id="price-range" type="range" min="0" max="50000" step="100" value="6500" aria-label="Цена одной пары"><div class="range-label"><span>0 ₽</span><span>50 000 ₽</span></div></div>
+ <div class="calc-control"><div><label for="volume">Пар в месяц</label><div class="input-value"><input id="volume" type="text" inputmode="numeric" value="10" aria-label="Количество пар в месяц"><span>пар</span></div></div><input id="volume-range" type="range" min="0" max="100" step="1" value="10" aria-label="Пар в месяц"><div class="range-label"><span>0</span><span>100</span></div></div>
+ <div class="calc-control"><div><label for="cost">Материалы на пару</label><div class="input-value"><input id="cost" type="text" inputmode="numeric" value="1800" aria-label="Расходы на материалы пары, рублей"><span>₽</span></div></div><input id="cost-range" type="range" min="0" max="30000" step="100" value="1800" aria-label="Расходы на материалы пары"><div class="range-label"><span>0 ₽</span><span>30 000 ₽</span></div></div>
+ <button id="reset-calc" class="text-btn dark-text" type="button">↻ Сбросить значения</button></div>
+ <div class="calc-output" aria-live="polite"><span>За месяц после затрат на материалы</span><strong id="remaining">47 000 ₽</strong><div class="calc-chart" aria-hidden="true"><div id="chart-margin"></div><div id="chart-cost"></div></div><div class="calc-row"><span><i></i> Выручка</span><b id="revenue">65 000 ₽</b></div><div class="calc-row"><span><i></i> Материалы</span><b id="cost-total">18 000 ₽</b></div><p>Расчёт не учитывает аренду, налоги, рекламу и другие расходы. Это не гарантия дохода и не чистая прибыль.</p></div></div></div>
+</div></section>
+<!-- 11 -->
+<section id="pricing" class="section dark"><div class="wrap">
+ <div class="section-head reveal"><div><div class="eyebrow bright">Выберите формат обучения</div><h2>В группе или <em>индивидуально</em>?</h2></div><p>Одна программа на шесть недель. Выберите, сколько практики и поддержки Виктора вам нужно.</p></div>
+ <div class="pricing-grid reveal">
+ <article class="price-card master">
+  <div class="tariff-visual"><div class="doctor" role="img" aria-label="Врач со стетоскопом"><svg viewbox="0 0 200 210" width="100%" aria-hidden="true">
+<circle cx="100" cy="111" r="88" fill="#9ec4ae" opacity=".45"></circle>
+<g stroke="#22554c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+<path fill="#fffdf5" d="M22 179Q22 122 73 111H127Q178 122 178 179Q100 217 22 179Z"></path>
+<path fill="#277666" d="M72 111L100 188L128 111Z"></path>
+<path fill="#f3c6a0" d="M82 89V116Q100 136 118 116V89"></path>
+<path fill="#f5cda9" d="M66 54Q100 10 134 54V71C134 119 66 119 66 71Z"></path>
+<path fill="#236d61" d="M61 60V42Q61 21 100 21T139 42V60Q100 51 61 60Z"></path>
+<path stroke="white" d="M100 31V45M93 38H107"></path>
+<path fill="none" d="M68 115Q41 155 66 158Q91 155 76 115M127 114Q148 121 142 154"></path>
+<circle cx="142" cy="160" r="9" fill="#c6ec7a"></circle>
+</g><path class="beat" d="M38 174H71L81 160L92 184L104 152L115 174H158" stroke="#ef8341" stroke-width="5" fill="none"></path></svg>
+</div><div class="tariff-title"><div class="format-tag">Группа до 10 человек</div><h3>Мастер</h3><p>3 практические работы</p><small>1 месяц сопровождения</small></div></div>
+  <div class="price-body"><div class="price">90 000 <span>₽</span></div><div class="tariff-includes"><h4>В тариф входит</h4><ul class="checklist"><li>6 недель в группе до 10 человек</li><li>6 живых вебинаров с Виктором и записи</li><li>3 практические работы с личной проверкой Виктора</li><li>Обратная связь Виктора во время обучения</li><li>Методические материалы</li><li>Стартовый комплект материалов и доставка СДЭК</li><li>Бонусный модуль по маркетингу</li><li>Закрытый клуб практики выпускников</li></ul></div><div class="support-band"><strong>1 месяц</strong><p>Виктор будет с вами на связи в течение целого месяца после выпуска.</p></div><a href="https://t.me/ortoped_sylkin?text=%D0%92%D0%B8%D0%BA%D1%82%D0%BE%D1%80%2C%20%D0%B7%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%9C%D0%B5%D0%BD%D1%8F%20%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D0%BE%D0%B2%D0%BE%D0%B5%20%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D0%B5%20%C2%AB%D0%9C%D0%B0%D1%81%D1%82%D0%B5%D1%80%C2%BB%20%D0%B7%D0%B0%2090%20000%20%E2%82%BD.%20%D0%9A%D0%B0%D0%BA%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%3F" target="_blank" rel="noopener noreferrer" class="btn dark-btn tariff-select" data-tariff="Мастер">Выбрать «Мастер» <span>↗</span></a></div>
+ </article>
+ <article class="price-card pro">
+  <div class="tariff-visual pro-visual"><div class="doctor" role="img" aria-label="Врач со стетоскопом"><svg viewbox="0 0 200 210" width="100%" aria-hidden="true">
+<circle cx="100" cy="111" r="88" fill="#9ec4ae" opacity=".45"></circle>
+<g stroke="#22554c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+<path fill="#fffdf5" d="M22 179Q22 122 73 111H127Q178 122 178 179Q100 217 22 179Z"></path>
+<path fill="#277666" d="M72 111L100 188L128 111Z"></path>
+<path fill="#f3c6a0" d="M82 89V116Q100 136 118 116V89"></path>
+<path fill="#f5cda9" d="M66 54Q100 10 134 54V71C134 119 66 119 66 71Z"></path>
+<path fill="#236d61" d="M61 60V42Q61 21 100 21T139 42V60Q100 51 61 60Z"></path>
+<path stroke="white" d="M100 31V45M93 38H107"></path>
+<path fill="none" d="M68 115Q41 155 66 158Q91 155 76 115M127 114Q148 121 142 154"></path>
+<circle cx="142" cy="160" r="9" fill="#c6ec7a"></circle>
+</g><path class="beat" d="M38 174H71L81 160L92 184L104 152L115 174H158" stroke="#ef8341" stroke-width="5" fill="none"></path></svg>
+</div><div class="tariff-title"><div class="format-tag">Индивидуально</div><h3>Мастер <em>PRO</em></h3><p>10+ практических работ</p><small>12 месяцев сопровождения</small></div></div>
+  <div class="price-body"><div class="price">150 000 <span>₽</span></div><div class="tariff-includes"><h4>В тариф входит</h4><ul class="checklist"><li>6 недель индивидуального обучения с Виктором</li><li>6 живых вебинаров с Виктором и записи</li><li>10+ практических работ с личной проверкой Виктора</li><li>Обратная связь Виктора во время обучения</li><li>Методические материалы</li><li>Стартовый комплект материалов и доставка СДЭК</li><li>Бонусный модуль по маркетингу</li><li>Закрытый клуб практики выпускников</li></ul><h4 style="margin-top:30px">Дополнительно в Мастер PRO</h4><div class="pro-perks">
+   <div><span>12</span><div><b>12 месяцев сопровождения от Виктора</b><p>Вместо одного месяца. Ответы на вопросы из собственной практики после обучения.</p></div></div>
+   <div><span>◎</span><div><b>Персональные разборы сложных случаев</b><p>Обсуждение ваших клинических ситуаций вместе с Виктором.</p></div></div>
+   <div><span>↗</span><div><b>Личная рекомендация Виктора в Instagram</b><p>После успешной проверки практических работ: отметка аккаунта, город и представление выпускника аудитории.</p></div></div>
+   <div><span>✦</span><div><b>Статус «Рекомендованный выпускник Академии»</b><p>После успешной проверки практических работ.</p></div></div>
+   <div><span>⌘</span><div><b>Размещение в каталоге рекомендованных специалистов на сайте</b></div></div>
+   <div><span>↑</span><div><b>Помощь в запуске и продвижении услуги</b><p>Разбор профиля, позиционирования и оформления предложения.</p></div></div>
+  </div></div>
+  <div class="barnaul"><div><span class="tag">Очно · Барнаул</span><h4>Два дня практики с Виктором</h4><p>Даты практики согласовываются заранее с Виктором. <b>Дорогу и проживание ученик оплачивает самостоятельно.</b></p></div></div>
+  <a href="https://t.me/ortoped_sylkin?text=%D0%92%D0%B8%D0%BA%D1%82%D0%BE%D1%80%2C%20%D0%B7%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%9C%D0%B5%D0%BD%D1%8F%20%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20%D0%B8%D0%BD%D0%B4%D0%B8%D0%B2%D0%B8%D0%B4%D1%83%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE%D0%B5%20%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D0%B5%20%C2%AB%D0%9C%D0%B0%D1%81%D1%82%D0%B5%D1%80%20PRO%C2%BB%20%D0%B7%D0%B0%20150%20000%20%E2%82%BD.%20%D0%9A%D0%B0%D0%BA%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%3F" target="_blank" rel="noopener noreferrer" class="btn orange-btn tariff-select" data-tariff="Мастер PRO">Выбрать «Мастер PRO» <span>↗</span></a></div>
+ </article>
+ </div>
+ 
+ 
+</div></section>
+<!-- 12 -->
+<section id="club" class="section white"><div class="wrap split club-grid reveal">
+ <div><div class="eyebrow">Для выпускников обоих тарифов</div><h2>Клуб практики<br><em>Виктора Сылкина</em></h2><p class="lead">Обучение заканчивается, профессиональное общение продолжается.</p><ul class="checklist club-list"><li>Показывайте свои работы коллегам</li><li>Обменивайтесь опытом</li><li>Обсуждайте сложные случаи</li><li>Виктор периодически присоединяется к обсуждениям</li></ul></div>
+ <div class="club-visual"><figure><img src="assets/image-22.webp" alt="Индивидуальные стельки с корректирующими элементами" loading="lazy"><figcaption>Работы специалистов</figcaption></figure><figure><img src="assets/image-15.webp" alt="Индивидуальная стелька с разгрузочными элементами" loading="lazy"></figure><figure><img src="assets/image-13.webp" alt="Пара стелек с валиками" loading="lazy"></figure><div class="club-caption"><strong>Вместе с коллегами</strong><span>Реальные работы и обмен опытом</span></div></div>
+</div></section>
+<!-- 13 -->
+<section id="faq" class="section paper"><div class="wrap faq-grid"><div class="reveal"><div class="eyebrow">FAQ</div><h2>Ответы на ваши <em>вопросы</em></h2><p class="lead">Остались вопросы? Укажите их в анкете предзаписи.</p><a href="https://forms.gle/aRn8ni2Rj5EqpNYN7" target="_blank" rel="noopener noreferrer" class="text-btn dark-text">Перейти к анкете <span>↗</span></a></div><div class="faq-list reveal"><details><summary><span>Для кого этот курс?</span><span class="plus" aria-hidden="true">+</span></summary><p>Для тех, кто хочет освоить изготовление стелек с нуля; специалистов, которые уже рекомендуют или подбирают стельки; тех, кто работает с каркасными стельками или другими технологиями; специалистов, уже изготавливающих бескаркасные стельки и желающих освоить методику Виктора, коррекции и сложные случаи.</p></details><details><summary><span>Подойдёт ли онлайн-формат, если у меня нет опыта?</span><span class="plus" aria-hidden="true">+</span></summary><p>Вы шаг за шагом изучаете материалы курса, выполняете задания и получаете обратную связь от Виктора по каждой работе. Первую пару изготовите уже на второй неделе обучения.</p></details><details><summary><span>Нужно ли медицинское образование?</span><span class="plus" aria-hidden="true">+</span></summary><p>Курс предназначен для специалистов с разным профессиональным опытом. Занятия не заменяют медицинскую квалификацию; объём дальнейшей работы зависит от вашей подготовки, применимых требований и границ компетенции. Конкретную ситуацию можно обсудить при предзаписи.</p></details><details><summary><span>Что делать, если я не смогу присутствовать на эфире?</span><span class="plus" aria-hidden="true">+</span></summary><p>Все вебинары записываются, записи доступны на SkillSpace и в закрытой группе курса. Оставьте свой вопрос заранее в группе, Виктор ответит на эфире. Если работа не разобрана на вебинаре, вы получите индивидуальный видеоразбор.</p></details><details><summary><span>Как будет проходить проверка моих работ?</span><span class="plus" aria-hidden="true">+</span></summary><p>Виктор лично проверит каждую работу. В группе их 3, при индивидуальном обучении — 10+. Это может быть разбор на вебинаре (если вы присутствуете и хватает времени) или персональный видеоразбор с комментариями и рекомендациями.</p></details><details><summary><span>Нужно ли сразу покупать всё оборудование?</span><span class="plus" aria-hidden="true">+</span></summary><p>Нет. Для начала понадобятся плантоскоп, фен, канцелярский нож с лезвиями 9 мм и линейка. Остальное можно приобретать постепенно. Комплект материалов для практики и доставка СДЭК входят в оба тарифа.</p></details><details><summary><span>Чем различаются два тарифа?</span><span class="plus" aria-hidden="true">+</span></summary><p>«Мастер» — группа до 10 человек, 3 практические работы и месяц сопровождения за 90 000 ₽. «Мастер PRO» — индивидуальное обучение, 10+ практических работ, год сопровождения и два дня практики в Барнауле за 150 000 ₽.</p></details><details><summary><span>Как проходит очная практика в «Мастере PRO»?</span><span class="plus" aria-hidden="true">+</span></summary><p>Даты практики согласовываются заранее с Виктором. <b>Дорогу и проживание ученик оплачивает самостоятельно.</b></p></details><details><summary><span>Сколько длится сопровождение после окончания курса?</span><span class="plus" aria-hidden="true">+</span></summary><p>1 месяц на тарифе «Мастер» и 12 месяцев на тарифе «Мастер PRO». Срок начинается с окончания обучения. Обращаетесь к Виктору в мессенджере с конкретными вопросами из своей практики.</p></details><details><summary><span>Как записаться и оплатить обучение?</span><span class="plus" aria-hidden="true">+</span></summary><p>Заполните анкету предзаписи или выберите тариф на сайте. Кнопка тарифа откроет личный чат с Виктором в Telegram. Отправьте готовое сообщение, чтобы обсудить оплату.</p></details></div></div></section>
+<!-- 14 -->
+<section id="apply" class="section dark apply-section"><div class="wrap apply-grid"><div class="apply-copy reveal"><div class="eyebrow bright"><span class="live-dot"></span> Старт 28 февраля 2027</div><h2>Сделайте первый шаг к <em>новой услуге</em> в своей практике</h2><p>Заполните анкету предзаписи на курс «Мастер бескаркасных стелек 3.0».</p><a href="https://forms.gle/aRn8ni2Rj5EqpNYN7" target="_blank" rel="noopener noreferrer" class="btn" id="signup">Анкета предзаписи ↗</a></div>
+ </div></section>
+</main>
+<footer class="footer"><div class="wrap"><a class="brand" href="./index.html"><img src="assets/logo.png" alt=""><span>Академия ортопедического мастерства<br><b>Виктора Сылкина</b></span></a><p>Мастер бескаркасных стелек 3.0</p><a href="#hero" class="text-btn">Наверх ↑</a></div></footer>
+<dialog id="video-dialog" class="modal"><div class="modal-head"><h3 id="video-title">Видео</h3><button data-close aria-label="Закрыть видео">×</button></div><video id="video-player" controls playsinline preload="none"></video><p id="video-note"></p></dialog>
+<dialog id="gallery-dialog" class="modal gallery-modal"><div class="modal-head"><h3>Клинический случай Мурада</h3><button data-close aria-label="Закрыть случай">×</button></div><div class="gallery-content">
+<div class="gallery-pages"><article data-page="0"><img src="assets/image-23.webp" alt="Диагностика и стельки с разгрузкой переднего отдела стопы"><div><div class="eyebrow">Осмотр и решение</div><h3>Боль в области первого и второго пальцев</h3><p>При разборе случая исключили подозрение на неврому Мортона и выявили воспаление капсулы сустава. Мурад изготовил стельки с разгрузкой переднего отдела стопы.</p><p class="small-note">Реальные фотографии из практики Мурада.</p></div></article><article data-page="1" hidden><img src="assets/image-24.webp" alt="Обезличенная переписка Мурада с пациенткой: она сообщает об отсутствии боли при ходьбе"><div><div class="eyebrow">Обратная связь пациентки</div><h3>Через несколько дней</h3><p>Пациентка сообщила, что нога чувствует себя хорошо и боли при ходьбе нет.</p><p class="small-note">Подлинный обезличенный скриншот. Результат конкретного случая.</p></div></article></div>
+<div class="gallery-nav"><button id="gallery-prev" class="btn outline" aria-label="Предыдущий кадр">←</button><span id="gallery-count" aria-live="polite">1 / 2</span><button id="gallery-next" class="btn outline" aria-label="Следующий кадр">→</button></div></div></dialog>
+
+
+
+
+
+
+<script>'use strict';
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
+document.documentElement.classList.add('js');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+const fmt=new Intl.NumberFormat('ru-RU',{maximumFractionDigits:0});
+const rub=n=>fmt.format(n)+' ₽';
+// Reveal visible content progressively, keeping content visible without JavaScript.
+if('IntersectionObserver' in window && !reduce.matches){
+ const ro=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('is-visible');ro.unobserve(e.target)}}),{threshold:.04,rootMargin:'0px 0px -15px 0px'});
+ $$('.reveal').forEach(e=>ro.observe(e));
+}else $$('.reveal').forEach(e=>e.classList.add('is-visible'));
+const progress=$('.reading-progress');
+const updateProgress=()=>{progress.style.width=((scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight))*100)+'%'};
+window.addEventListener('scroll',updateProgress,{passive:true});window.addEventListener('resize',updateProgress);updateProgress();
+const navToggle=$('.nav-toggle'),menu=$('#navlinks');
+function closeNav(){navToggle.setAttribute('aria-expanded','false');menu.classList.remove('open')}
+navToggle.addEventListener('click',()=>{let open=navToggle.getAttribute('aria-expanded')!=='true';navToggle.setAttribute('aria-expanded',String(open));menu.classList.toggle('open',open)});
+$$('#navlinks a').forEach(a=>a.addEventListener('click',closeNav));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeNav()});
+const programs=$$('.program-list details'),expand=$('#expand-program');
+const board=$('.case-art');
+function replay(){board.classList.remove('demonstrate');if(reduce.matches)return;void board.offsetWidth;board.classList.add('demonstrate')}
+$$('[data-case]').forEach(b=>b.addEventListener('click',()=>{$$('[data-case]').forEach(o=>{const on=o===b;o.setAttribute('aria-pressed',String(on));document.getElementById(o.getAttribute('aria-controls')).hidden=!on});board.dataset.active=b.dataset.case;replay()}));
+$('.replay').addEventListener('click',replay);
+if('IntersectionObserver' in window){const obs=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){replay();obs.disconnect()}},{threshold:.2});obs.observe(board)}
+$$('[data-setup]').forEach(b=>b.addEventListener('click',()=>{$$('[data-setup]').forEach(o=>{const on=o===b;o.setAttribute('aria-pressed',String(on));document.getElementById(o.getAttribute('aria-controls')).hidden=!on});$('.equipment-layout').dataset.mode=b.dataset.setup;$('.studio').setAttribute('aria-label',b.dataset.setup==='basic'?'Рабочее место: плантоскоп, фен, нож и линейка.':'Рабочее место с дополнительным нагревателем и шлифовальным оборудованием.')}));
+const calcFields=['price','volume','cost'].map(id=>({input:$('#'+id),slider:$('#'+id+'-range'),base:Number($('#'+id).defaultValue),max:Number($('#'+id+'-range').max),step:Number($('#'+id+'-range').step)}));
+function getVal(e){return Number(e.value.replace(/[^0-9]/g,''))||0}
+function recalc(){
+ const [price,n,cost]=calcFields.map(v=>getVal(v.input)),revenue=price*n,expenses=cost*n,remaining=revenue-expenses;
+ $('#remaining').textContent=rub(remaining);$('#remaining').classList.toggle('negative',remaining<0);
+ $('#revenue').textContent=rub(revenue);$('#cost-total').textContent=rub(expenses);
+ const total=Math.max(revenue,expenses,1);
+ $('#chart-margin').style.width=Math.max(0,remaining)/total*100+'%';$('#chart-cost').style.width=expenses/total*100+'%';
+ calcFields.forEach(f=>{let v=getVal(f.input);f.slider.max=Math.max(f.max,v);f.slider.step=v%f.step?1:f.step;f.slider.value=v;f.slider.style.setProperty('--pos',(v/Number(f.slider.max)*100)+'%');});
+}
+calcFields.forEach(f=>{
+ f.slider.addEventListener('input',()=>{f.input.value=fmt.format(Math.round(Number(f.slider.value)/f.step)*f.step);recalc()});
+ f.input.addEventListener('focus',()=>{f.input.value=String(getVal(f.input));f.input.select()});
+ f.input.addEventListener('input',()=>{f.input.value=f.input.value.replace(/[^0-9]/g,'').slice(0,6);recalc()});
+ f.input.addEventListener('blur',()=>{f.input.value=fmt.format(getVal(f.input));recalc()});
+ f.input.addEventListener('keydown',e=>{if(e.key==='Enter')f.input.blur()});
+});
+function resetCalc(){calcFields.forEach(f=>f.input.value=fmt.format(f.base));recalc()}
+$('#reset-calc').addEventListener('click',resetCalc);resetCalc();
+// Video files load only on demand.
+const videoDialog=$('#video-dialog'),player=$('#video-player'),gallery=$('#gallery-dialog');
+let returnFocus=null;
+function modalOpen(d,trigger){returnFocus=trigger;d.showModal();document.body.style.overflow='hidden'}
+function modalClose(){document.body.style.overflow='';if(returnFocus&&returnFocus.isConnected)returnFocus.focus({preventScroll:true});returnFocus=null}
+$$('.play-trigger').forEach(btn=>btn.addEventListener('click',()=>{
+ $('#video-title').textContent=btn.dataset.title||'Видео';
+ $('#video-note').textContent=btn.dataset.note||'';
+ player.src='assets/'+btn.dataset.video;modalOpen(videoDialog,btn);player.play().catch(()=>{});
+}));
+videoDialog.addEventListener('close',()=>{player.pause();player.removeAttribute('src');player.load();modalClose()});
+let galleryPage=0;
+function showPage(i){galleryPage=Math.max(0,Math.min(1,i));$$('.gallery-pages [data-page]').forEach(e=>e.hidden=Number(e.dataset.page)!==galleryPage);$('#gallery-count').textContent=(galleryPage+1)+' / 2';$('#gallery-prev').disabled=galleryPage===0;$('#gallery-next').disabled=galleryPage===1}
+$$('[data-gallery]').forEach(b=>b.addEventListener('click',()=>{showPage(0);modalOpen(gallery,b)}));
+$('#gallery-prev').addEventListener('click',()=>showPage(galleryPage-1));$('#gallery-next').addEventListener('click',()=>showPage(galleryPage+1));
+gallery.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')showPage(galleryPage-1);if(e.key==='ArrowRight')showPage(galleryPage+1)});
+gallery.addEventListener('close',modalClose);
+$$('dialog').forEach(d=>{d.addEventListener('click',e=>{if(e.target===d&&e.clientX!==0){let r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}});$('[data-close]',d).addEventListener('click',()=>d.close())});
+expand.setAttribute('aria-expanded','false');
+expand.onclick=()=>{
+ const full=expand.getAttribute('aria-expanded')!=='true';
+ expand.setAttribute('aria-expanded',full);
+ programs.forEach((d,i)=>{d.hidden=i>1&&!full;d.open=true});
+ expand.textContent=full?'Скрыть шаги 2–5 ↑':'Раскрыть всю программу ↓';
+ (full?programs[2]:programs[1]).scrollIntoView({block:full?'start':'end'});
+};
+programs.slice(2).forEach(d=>d.hidden=true);
+const items=$$('[data-item]');
+function light(id){items.forEach(el=>el.classList.toggle('lit',el.dataset.item===id))}
+items.forEach(el=>{
+ ['pointerenter','focus','click'].forEach(evt=>el.addEventListener(evt,()=>light(el.dataset.item)));
+ ['pointerleave','blur'].forEach(evt=>el.addEventListener(evt,()=>light(null)));
+});
+$$('[data-setup]').forEach(el=>el.addEventListener('click',()=>light(null)));
+function alignRows(){
+ const cards=$$('.price-card'),wide=cards[0].offsetTop===cards[1].offsetTop && cards[0].getBoundingClientRect().left!==cards[1].getBoundingClientRect().left;
+ for(const sel of ['.tariff-visual','.price','.tariff-includes li']){
+ const [a,b]=cards.map(c=>$$(sel,c));a.forEach((x,i)=>{const y=b[i];x.style.height=y.style.height='';if(wide)x.style.height=y.style.height=Math.max(x.offsetHeight,y.offsetHeight)+'px'})
+ }}
+document.fonts.ready.then(alignRows);addEventListener('resize',alignRows);
+</script>
+<script>
+(()=>{
+ const title=document.querySelector('#hero h1'), portrait=document.querySelector('.hero-portrait');
+ function align(){
+ if(innerWidth<626)return;
+ const t=title.getBoundingClientRect(),p=portrait.getBoundingClientRect();
+ const size=Math.min(t.height,p.width);
+ portrait.style.setProperty('--diameter',size+'px');
+ portrait.style.setProperty('--offset',Math.max(0,t.top-p.top+(t.height-size)/2)+'px');
+ }
+ align();document.fonts.ready.then(align);window.addEventListener('resize',align);
+ if(window.ResizeObserver){const watcher=new ResizeObserver(align);watcher.observe(title);watcher.observe(document.querySelector('.hero-copy'))}
+})();
+</script></body></html>
