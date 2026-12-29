@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Академия Виктора Сылкина — курсы по ортопедии и Ортоклуб</title>
-<meta name="description" content="Обучение изготовлению и коррекции индивидуальных стелек для специалистов. Ортоклуб с занятиями для самостоятельной практики.">
+<title>Академия ортопедического мастерства Виктора Сылкина</title>
+<meta name="description" content="Онлайн-обучение изготовлению индивидуальных стелек для специалистов и Ортоклуб для самостоятельных занятий.">
 <meta name="theme-color" content="#102d30">
 <meta name="robots" content="noindex,nofollow">
 <link rel="icon" href="assets/logo.png">
 <link rel="preload" as="image" href="assets/academy.png">
-<link rel="stylesheet" href="academy.css">
-<script src="academy.js" defer></script>
+<link rel="stylesheet" href="academy.css?v=3">
+<script src="academy.js?v=3" defer></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
@@ -19,43 +19,39 @@
 <symbol id="plane" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M2.4 10.1 20.7 3c1.3-.5 1.8.2 1.6 1.6l-3.1 15c-.3 1.2-.9 1.5-2 .8l-5.3-3.9-2.6 2.4c-.3.3-.5.4-1 .4l.4-5.5L19 5.9c.4-.3 0-.5-.5-.2L5.9 13.6 1 12c-1.1-.4-1-1.2 1.4-1.9Z"/></symbol>
 </svg>
 <header><div class="wrap top">
-<a class="brand" href="#start"><img src="assets/logo.png" width="46" height="46" alt=""><span>Академия ортопедического<br>мастерства <b>Виктора Сылкина</b></span></a>
-<nav id="menu"><a href="#courses">Курсы</a><a href="#ortho">Ортоклуб</a><a href="#author">Об авторе</a><a href="#faq">Вопросы</a></nav>
+<a class="brand" href="index.html"><img src="assets/logo.png" width="46" height="46" alt=""><span>Академия ортопедического<br>мастерства <b>Виктора Сылкина</b></span></a>
+<nav id="menu"><a href="#start">Об академии</a><a href="courses.html">Все курсы</a><a href="courses.html#ortho">Ортоклуб</a><a href="#author">Об авторе</a><a href="#faq">Вопросы</a></nav>
 <a class="btn contact" href="https://t.me/ortoped_sylkin" target="_blank" rel="noopener">Связаться <svg><use href="#out"/></svg></a>
 <button class="menu" aria-label="Меню" aria-controls="menu" aria-expanded="false"><span></span><span></span></button>
 </div></header>
+
 <main id="start">
-<section id="showcase" aria-label="Курсы и направления" aria-roledescription="Карусель">
-<div class="slide active first" data-slide="0">
+
+<section id="showcase" class="intro first">
 <div class="art"><img src="assets/academy.png" alt="" fetchpriority="high"></div>
-<div class="wrap frame">
-<div class="copy">
-<div class="label"><i></i>Для специалистов<span></span>6 недель</div>
-<h1>Мастер бескаркасных<br><em>стелек 3.0</em></h1>
-<p>Научитесь изготавливать индивидуальные стельки под&nbsp;руководством Виктора Сылкина. Занимайтесь в&nbsp;группе до&nbsp;10&nbsp;человек или один на&nbsp;один с&nbsp;автором.</p>
-<div class="actions"><a href="master.html" class="btn">О курсе <svg><use href="#arrow"/></svg></a><a class="cost" href="master.html#pricing">от 90 000 ₽</a></div>
-</div>
-<div class="name"><b>Виктор Сылкин</b><span>Травматолог-ортопед</span></div>
-</div>
-</div>
-<div class="wrap controls">
-<button class="circle" id="prev" aria-label="Предыдущий курс"><svg style="transform:rotate(180deg)"><use href="#arrow"/></svg></button>
-<button class="circle" id="next" aria-label="Следующий курс"><svg><use href="#arrow"/></svg></button>
-<span id="current">01</span><div class="track" aria-hidden="true"><i></i></div><span class="total">09</span>
-<button class="pause" aria-label="Остановить показ"><svg viewBox="0 0 20 20"><path d="M7 5v10M13 5v10"/></svg></button>
-</div>
-<div class="sr" aria-live="polite" id="announce"></div>
+<div class="wrap frame"><div class="copy">
+<div class="label"><i></i>Онлайн-обучение<span></span>Виктор Сылкин</div>
+<h1>Академия<br>ортопедического<br><em>мастерства</em></h1>
+<p>Научитесь изготавливать индивидуальные стельки под&nbsp;руководством Виктора Сылкина или выберите занятия для&nbsp;дома в&nbsp;Ортоклубе.</p>
+<div class="actions"><a class="btn" href="courses.html">Выбрать курс <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+<button id="watch" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5"/><path d="M10 8l6 4-6 4z" fill="currentColor"/></svg>Фрагмент урока</button></div>
+</div><div class="name"><b>Виктор Сылкин</b><span>Травматолог-ортопед</span></div></div>
 </section>
-<section id="ortho" class="wrap block">
-<div class="heading"><div><h2>Ортоклуб</h2><p>Занятия для самостоятельной практики. Выберите область тела.</p></div>
-<a class="tg" target="_blank" rel="noopener" href="https://t.me/OrthoClubAccessBot"><svg><use href="#plane"/></svg>Открыть в Telegram<svg><use href="#out"/></svg></a>
-</div>
-<div class="joints"></div>
-</section>
-<section id="courses" class="block"><div class="wrap">
-<div class="heading"><h2>Курсы для специалистов</h2></div>
-<div class="catalog"></div>
+<dialog id="lesson" aria-label="Фрагмент практического урока">
+<button class="close" aria-label="Закрыть">×</button><video controls playsinline preload="none" src="assets/lesson.mp4"></video>
+<p>Виктор показывает, как разметить заготовку для стельки.</p></dialog>
+<section class="block wrap paths">
+<div class="heading"><h2>Направления обучения</h2><a class="tg" href="courses.html">Все курсы <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+<div class="duo">
+<a href="courses.html#specialists" class="way"><img alt="" src="assets/insole.webp"><div class="label">Для специалистов</div><h3>Ортопедические<br>стельки</h3><span>Смотреть курсы <svg aria-hidden="true"><use href="#arrow"/></svg></span></a>
+<a href="courses.html#ortho" class="way self"><img alt="" src="assets/knee.svg"><div class="label">Для себя</div><h3>Ортоклуб</h3><p>Занятия для суставов и&nbsp;стоп</p><span>Выбрать направление <svg aria-hidden="true"><use href="#arrow"/></svg></span></a>
 </div></section>
+<section class="block method"><div class="wrap"><div class="heading"><h2>Как учатся в Академии</h2></div>
+<div class="steps">
+<article><b>01</b><h3>Смотрите уроки</h3><p>На примере реальных работ Виктор объясняет, как осмотреть стопу, выбрать заготовку и придать ей форму.</p></article>
+<article><b>02</b><h3>Практикуетесь</h3><p>На основном курсе вы делаете стельки своими руками. Стартовый комплект материалов пришлём через СДЭК.</p></article>
+<article><b>03</b><h3>Разбираете работы</h3><p>Виктор лично проверяет практические задания. На вебинаре или в видеоразборе он показывает, что стоит поправить.</p></article>
+</div><a class="tg" href="master.html#program">Программа основного курса <svg aria-hidden="true"><use href="#arrow"/></svg></a></div></section>
 <section id="author" class="wrap block author">
 <img loading="lazy" src="assets/victor.png" alt="Виктор Сылкин в кабинете">
 <div><div class="label"><i></i>Автор курсов</div><h2>Виктор Сылкин</h2>
@@ -65,12 +61,12 @@
 </div></section>
 <section id="faq" class="block"><div class="wrap faq">
 <h2>Частые вопросы</h2><div>
-<details><summary>Как выбрать программу?</summary><p>Если хотите разобраться в работе стопы, начните с «Базовой ортопедии». Для изготовления первой пары подойдёт «Первый шаг». Полную программу от осмотра до коррекции вы найдёте в курсе «Мастер бескаркасных стелек 3.0». Тем, кто уже работает со стельками, подойдёт повышение квалификации.</p></details>
+<details><summary>Как выбрать программу?</summary><p>Если хотите разобраться в работе стопы, начните с «Базовой ортопедии». Для изготовления первой пары подойдёт «Первый шаг». Полную программу от осмотра до коррекции вы найдёте в курсе <a href="master.html">«Мастер бескаркасных стелек 3.0»</a>. Тем, кто уже работает со стельками, подойдёт повышение квалификации.</p></details>
 <details><summary>Чем отличаются тарифы курса по стелькам?</summary><p>Групповой тариф — до 10 человек, 3 практические работы и месяц сопровождения за 90 000 ₽. Индивидуальный тариф — занятия с Виктором один на один, 10+ работ, год сопровождения и два дня практики в Барнауле за 150 000 ₽. <a href="master.html#pricing">Сравнить форматы</a></p></details>
 <details><summary>Где проходят занятия?</summary><p>Основной курс проходит онлайн на SkillSpace. В индивидуальный тариф входят также два дня очной практики в Барнауле по согласованию с Виктором.</p></details>
-<details><summary>Как попасть в Ортоклуб?</summary><p>Откройте <a href="https://t.me/OrthoClubAccessBot" target="_blank" rel="noopener">бота в Telegram</a>, нажмите «Начать», затем «Кабинет». Сейчас в демоверсии можно посмотреть вводные уроки и примеры двух направлений. По другим направлениям можно уточнить сроки у Виктора.</p></details>
+<details><summary>Как попасть в Ортоклуб?</summary><p>Откройте <a href="https://t.me/OrthoClubAccessBot" target="_blank" rel="noopener">бота в Telegram</a>, нажмите «Начать», затем «Кабинет». Сейчас в демоверсии можно посмотреть вводные уроки и примеры двух направлений. <a href="courses.html#ortho">Посмотреть направления</a>.</p></details>
 </div></div></section>
+
 </main>
-<footer><div class="wrap"><a class="brand" href="#start"><img src="assets/logo.png" alt="" width="44" height="44"><span>Академия ортопедического<br>мастерства <b>Виктора Сылкина</b></span></a><a href="https://t.me/ortoped_sylkin" target="_blank" rel="noopener">Написать Виктору ↗</a><a href="#start">Наверх ↑</a></div></footer>
-<dialog id="info" aria-labelledby="modal-heading"><button class="close" aria-label="Закрыть">×</button><div class="description"></div></dialog>
+<footer><div class="wrap"><a class="brand" href="index.html"><img src="assets/logo.png" alt="" width="44" height="44"><span>Академия ортопедического<br>мастерства <b>Виктора Сылкина</b></span></a><a href="courses.html">Все курсы</a><a href="https://t.me/ortoped_sylkin" target="_blank" rel="noopener">Написать Виктору ↗</a><a href="#start">Наверх ↑</a></div></footer>
 </body></html>
