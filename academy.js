@@ -15,7 +15,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.cont
 const lesson=one('#lesson');
 if(lesson){
  const legacy=()=>{
-  if(['#courses','#ortho'].includes(location.hash))location.replace('courses.html'+(location.hash==='#ortho'?'#ortho':'#specialists'));
+  if(location.hash==='#courses')location.replace('courses.html');
  };
  legacy();
  window.addEventListener('hashchange',legacy);
@@ -25,11 +25,11 @@ if(lesson){
  lesson.onclick=e=>{if(e.target===lesson)lesson.close()};
  lesson.onclose=()=>video.pause();
 }
-const layout=one('#layout');
-if(layout){
- const hero=one('#showcase'), grid=one('#items');
- const groupButtons=all('[data-filter]');
- let slides=[];
+const grid=one('#items');
+if(grid){
+ const hero=one('#showcase'), compare=one('#comparison');
+ const modes=all('[data-mode]');
+ const slides=all('.slide',hero);
 const motion=matchMedia('(prefers-reduced-motion: reduce)');
 let position=0,stopped=motion.matches,timer,visible=true,start;
 const pad=n=>String(n).padStart(2,'0');
@@ -73,28 +73,19 @@ document.addEventListener('visibilitychange',schedule);
 if('IntersectionObserver' in window)new IntersectionObserver(([item])=>{visible=item.isIntersecting;schedule()}).observe(hero);
 
  scheduleCarousel=schedule;
+
  function render(){
-  const group=['specialists','ortho'].includes(location.hash.slice(1))?location.hash.slice(1):'all';
-  const matches=g=>group==='all'||g===group;
-  groupButtons.forEach(a=>a.setAttribute('aria-current',a.dataset.filter===group?'true':'false'));
-  all('[data-group]').forEach(s=>s.hidden=!matches(s.dataset.group));
-  const allSlides=all('.slide',hero);
-  allSlides.forEach(s=>{s.inert=true;s.classList.remove('active')});
-  slides=allSlides.filter(s=>matches(s.dataset.type));
-  position=0;
-  one('.total').textContent=pad(slides.length);
+  const view=location.hash.slice(1);
+  const mode=['compare','slides'].includes(view)?view:'cards';
+  modes.forEach(link=>link.setAttribute('aria-current',String(link.dataset.mode===mode)));
+  grid.hidden=mode!=='cards';
+  compare.hidden=mode!=='compare';
+  hero.hidden=mode!=='slides';
   one('#announce').textContent='';
-  move(0,false);
-  pauseShow(stopped);
- }
- layout.hidden=false;
- layout.onclick=()=>{
-  grid.hidden=!grid.hidden;
-  hero.hidden=!grid.hidden;
-  one('span',layout).textContent=grid.hidden?'Карточки':'Слайды';
-  one('svg',layout).innerHTML=grid.hidden?'<path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/>':'<rect x="2" y="5" width="15" height="14" rx="2"/><path d="M21 7v10"/>';
   schedule();
- };
+ }
+ move(0,false);
+ pauseShow(stopped);
  window.addEventListener('hashchange',()=>{render();window.scrollTo({top:0,behavior:'instant'})});
  render();
 }
